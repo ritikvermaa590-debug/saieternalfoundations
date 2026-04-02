@@ -83,7 +83,7 @@ a{color:inherit;text-decoration:none}
 .login-err{color:var(--rose);font-size:13px;text-align:center;margin-top:12px;min-height:16px}
 #eng-select-screen{position:fixed;inset:0;z-index:9998;display:none;align-items:center;justify-content:center;background:var(--bg0)}
 #eng-select-screen.show{display:flex}
-.eng-sel-card{background:var(--glass);backdrop-filter:blur(28px);border:1px solid var(--border2);border-radius:var(--r28);padding:40px 44px;width:520px;max-width:95vw;box-shadow:var(--shadow-xl)}
+.eng-sel-card{background:var(--glass);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid var(--border2);border-radius:var(--r28);padding:40px 44px;width:520px;max-width:95vw;box-shadow:var(--shadow-xl)}
 .eng-sel-card h2{font-family:var(--font-h);font-size:22px;font-weight:800;margin-bottom:6px}
 .eng-sel-card p{font-size:13px;color:var(--text2);margin-bottom:28px}
 .eng-sel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;max-height:320px;overflow-y:auto}
@@ -95,7 +95,7 @@ a{color:inherit;text-decoration:none}
 #app.gone{display:none}
 .sidebar{width:var(--fw);min-height:100vh;background:var(--bg1);border-right:1px solid var(--border);position:fixed;left:0;top:0;bottom:0;z-index:200;display:flex;flex-direction:column;transition:transform .32s cubic-bezier(.4,0,.2,1);overflow:hidden}
 .sidebar.closed{transform:translateX(-100%)}
-.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:199}
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:199}
 .sb-head{padding:18px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
 .sb-logo{width:36px;height:36px;background:linear-gradient(135deg,var(--indigo),var(--amber));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;box-shadow:var(--indigo-glow)}
 .sb-brand h2{font-family:var(--font-h);font-size:14px;font-weight:700;letter-spacing:.5px;line-height:1.2;white-space:nowrap}
@@ -203,7 +203,7 @@ td:first-child{font-weight:500}
 .fg-row{display:grid;gap:12px}
 .fg-row.c2{grid-template-columns:1fr 1fr}.fg-row.c3{grid-template-columns:1fr 1fr 1fr}.fg-row.c4{grid-template-columns:1fr 1fr 1fr 1fr}
 .form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px;padding-top:14px;border-top:1px solid var(--border)}
-.modal-ov{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .25s,visibility .25s}
+.modal-ov{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .25s,visibility .25s}
 .modal-ov.gone{opacity:0;visibility:hidden;pointer-events:none}
 .modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r20);box-shadow:var(--shadow-xl);width:100%;max-width:620px;max-height:92vh;display:flex;flex-direction:column;animation:modalIn .3s cubic-bezier(.34,1.4,.64,1)}
 .modal.wide{max-width:820px}.modal.xwide{max-width:1000px}
@@ -223,7 +223,7 @@ td:first-child{font-weight:500}
 .b-sky{background:var(--sky-dim);color:var(--sky);border:1px solid rgba(56,182,255,.2)}
 .b-gray{background:rgba(255,255,255,.06);color:var(--text2);border:1px solid var(--border)}
 .toast-wrap{position:fixed;bottom:22px;right:22px;z-index:9000;display:flex;flex-direction:column;gap:9px}
-.toast{padding:13px 18px;border-radius:var(--r10);display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-xl);animation:toastIn .4s cubic-bezier(.34,1.4,.64,1);font-size:13.5px;font-weight:500;min-width:270px;max-width:360px;backdrop-filter:blur(20px)}
+.toast{padding:13px 18px;border-radius:var(--r10);display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-xl);animation:toastIn .4s cubic-bezier(.34,1.4,.64,1);font-size:13.5px;font-weight:500;min-width:270px;max-width:360px}
 @keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
 .toast.ok{background:rgba(34,213,122,.15);border:1px solid rgba(34,213,122,.35);color:var(--green)}
 .toast.err{background:var(--rose-dim);border:1px solid rgba(255,79,123,.35);color:var(--rose)}
@@ -256,49 +256,27 @@ td:first-child{font-weight:500}
 .empty{text-align:center;padding:50px 20px;color:var(--text3)}
 .empty .ei{font-size:56px;margin-bottom:12px;opacity:.4}
 .empty h3{font-size:16px;color:var(--text2);margin-bottom:6px}.empty p{font-size:13px}
-/* IMPROVED FITTING ROW */
+/* FITTINGS & JUNCTION STYLES */
 .fitting-row{display:grid;grid-template-columns:140px 1fr 80px 32px;gap:8px;align-items:center;margin-bottom:8px}
 .fitting-row.default-fit{grid-template-columns:140px 1fr 80px}
 .del-row-btn{width:28px;height:28px;background:var(--rose-dim);border:1px solid rgba(255,79,123,.25);color:var(--rose);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:.2s;flex-shrink:0}
 .del-row-btn:hover{background:rgba(255,79,123,.3)}
-.custom-field-row{display:grid;grid-template-columns:1fr 100px 80px 32px;gap:8px;align-items:center;margin-bottom:8px}
-.si-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.si-high .si-dot{background:var(--teal);box-shadow:0 0 6px rgba(29,233,182,.6)}
-.si-med .si-dot{background:var(--amber);box-shadow:0 0 6px rgba(245,166,35,.5)}
-.si-low .si-dot{background:var(--rose);box-shadow:0 0 6px rgba(255,79,123,.6);animation:blinkDot 1.4s infinite}
-.si-row{display:flex;align-items:center;gap:8px}
-.notif-panel{position:fixed;top:var(--th);right:0;width:320px;max-height:calc(100vh - var(--th));background:var(--bg1);border-left:1px solid var(--border);border-bottom:1px solid var(--border);z-index:300;overflow-y:auto;box-shadow:var(--shadow-xl);transition:transform .3s cubic-bezier(.4,0,.2,1),opacity .3s}
-.notif-panel.gone{transform:translateX(320px);opacity:0;pointer-events:none}
-.np-head{padding:14px 18px;border-bottom:1px solid var(--border);font-family:var(--font-h);font-size:14px;font-weight:700}
-.np-item{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;gap:10px;cursor:default;transition:.15s}
-.np-item:hover{background:var(--surface)}
-.np-icon{font-size:17px;flex-shrink:0;margin-top:1px}
-.np-text{font-size:12.5px;line-height:1.5}.np-time{font-size:10.5px;color:var(--text3);margin-top:3px}
-/* PIPE SELECTOR CARD */
-.pipe-sel-card{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r14);padding:16px;margin-bottom:14px}
-.pipe-sel-card .avail-info{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;background:var(--surface3);border-radius:var(--r6);font-size:12px}
-.pipe-sel-card .avail-info.warn{background:var(--amber-dim);color:var(--amber2)}
-.pipe-sel-card .avail-info.danger{background:var(--rose-dim);color:var(--rose)}
-/* MONTHLY BALANCE TABLE */
-.balance-table th{background:var(--surface2)}
-.balance-table tr.total-row{background:var(--indigo-dim);font-weight:700}
-.flex{display:flex}.items-center{align-items:center}.gap8{gap:8px}.gap12{gap:12px}.gap16{gap:16px}
-.justify-between{justify-content:space-between}.fw-wrap{flex-wrap:wrap}
-.mono{font-family:var(--font-m)}.fw7{font-weight:700}.fs12{font-size:12px}.fs11{font-size:11px}
-.tc{text-align:center}.tr{text-align:right}
-.text2{color:var(--text2)}.text3{color:var(--text3)}
-.w-full{width:100%}.hidden{display:none!important}
-.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
-.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}
-.section-divider{border:none;border-top:1px solid var(--border);margin:18px 0}
-.highlight-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r10);padding:14px 16px;margin-bottom:14px}
-@media(max-width:1024px){.g3{grid-template-columns:1fr 1fr}.fg-row.c3{grid-template-columns:1fr 1fr}.fg-row.c4{grid-template-columns:1fr 1fr}}
+.junction-input{background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px;transition:var(--tr);width:100%}
+.junction-input:focus{border-color:var(--indigo);background:rgba(108,126,248,.07);box-shadow:var(--indigo-glow)}
+/* DECIMAL SUPPORT */
+.input-decimal{background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px;transition:var(--tr);width:100%}
+.input-decimal:focus{border-color:var(--indigo);background:rgba(108,126,248,.07);box-shadow:var(--indigo-glow)}
+/* MOBILE RESPONSIVE */
 @media(max-width:768px){
-  .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.sb-overlay{display:block}
+  .sidebar{transform:translateX(-100%)};sidebar.open{transform:translateX(0)}.sb-overlay{display:block}
   .main-wrap,.main-wrap.full{margin-left:0}
   .content{padding:14px}.g2,.g3{grid-template-columns:1fr}
   .stat-grid{grid-template-columns:1fr 1fr}.tb-search{display:none}
   .fg-row.c2,.fg-row.c3,.fg-row.c4{grid-template-columns:1fr}
+  .login-card{padding:32px 28px}
+  .eng-sel-card{padding:32px 28px;margin:20px}
+  .modal{margin:20px}
+  .chart-box canvas{max-height:200px}
 }
 @media(max-width:480px){.stat-grid{grid-template-columns:1fr}}
 </style>
@@ -410,8 +388,6 @@ let selectedEngineerId = null;
 let CI = {};
 let sidebarOpen = window.innerWidth > 768;
 let deleteCallback = null;
-let cfRowCount = 0;
-let currentPage = '';
 
 // ── LS HELPERS ─────────────────────────────────
 const LS = {
@@ -424,8 +400,6 @@ const uid = ()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 // ── SEED DATA ──────────────────────────────────
 function seedData(){
   if(LS.g('sef_seeded_v5')) return;
-  // Clear old seed flag to force re-seed with new structure
-  LS.d('sef_seeded');
   LS.s('sef_engineers',[
     {id:'e1',name:'Akhil Kumar',  empId:'ENG-001',phone:'+91 98765 43210',location:'Sector 5, Baddi',status:'active',joinDate:'2025-01-10',notes:'Lead engineer Site A'},
     {id:'e2',name:'Ravi Sharma',  empId:'ENG-002',phone:'+91 91234 56789',location:'Phase 2, Baddi',status:'active',joinDate:'2025-03-15',notes:''},
@@ -439,20 +413,19 @@ function seedData(){
     {id:'p4',pipeType:'SAI', diameter:'80mm', material:'HDPE',quantity:400,dateAdded:'2026-03-12',notes:'Second batch'},
     {id:'p5',pipeType:'SUEZ',diameter:'100mm',material:'PVC', quantity:250,dateAdded:'2026-03-15',notes:''}
   ]);
-  // Assignments now store assignedUsed to track DPR deductions per assignment
   LS.s('sef_assignments',[
-    {id:'a1',engineerId:'e1',pipeId:'p1',quantity:120,assignedUsed:25,dateAssigned:'2026-04-01',notes:'Phase 1 work'},
-    {id:'a2',engineerId:'e2',pipeId:'p2',quantity:80, assignedUsed:8, dateAssigned:'2026-04-01',notes:''},
-    {id:'a3',engineerId:'e1',pipeId:'p3',quantity:50, assignedUsed:5, dateAssigned:'2026-03-20',notes:'Secondary line'},
-    {id:'a4',engineerId:'e3',pipeId:'p4',quantity:200,assignedUsed:20,dateAssigned:'2026-04-02',notes:''},
-    {id:'a5',engineerId:'e2',pipeId:'p5',quantity:30, assignedUsed:0, dateAssigned:'2026-03-28',notes:''}
+    {id:'a1',engineerId:'e1',pipeId:'p1',quantity:120,dateAssigned:'2026-04-01',notes:'Phase 1 work'},
+    {id:'a2',engineerId:'e2',pipeId:'p2',quantity:80, dateAssigned:'2026-04-01',notes:''},
+    {id:'a3',engineerId:'e1',pipeId:'p3',quantity:50, dateAssigned:'2026-03-20',notes:'Secondary line'},
+    {id:'a4',engineerId:'e3',pipeId:'p4',quantity:200,dateAssigned:'2026-04-02',notes:''},
+    {id:'a5',engineerId:'e2',pipeId:'p5',quantity:30, dateAssigned:'2026-03-28',notes:''}
   ]);
   LS.s('sef_dprs',[
-    {id:'d1',engineerId:'e1',assignmentId:'a1',date:'2026-04-01',pipeType:'SAI', diameter:'80mm', pipesUsed:10,pipesLeft:110,meterLaid:80, totalJoints:9, startJunction:'A1',endJunction:'A2',fittings:[{name:'Bend',qty:2},{name:'Tee',qty:1}],customFields:[{fieldName:'Soil Type',fieldType:'text',value:'Rocky'}],notes:'Completed section A1-A2'},
+    {id:'d1',engineerId:'e1',assignmentId:'a1',date:'2026-04-01',pipeType:'SAI', diameter:'80mm', pipesUsed:10.5,pipesLeft:109.5,meterLaid:80, totalJoints:9, startJunction:'A1',endJunction:'A2',fittings:[{name:'Bend',qty:2},{name:'Tee',qty:1}],customFields:[{fieldName:'Soil Type',fieldType:'text',value:'Rocky'}],notes:'Completed section A1-A2'},
     {id:'d2',engineerId:'e2',assignmentId:'a2',date:'2026-04-01',pipeType:'SUEZ',diameter:'100mm',pipesUsed:8, pipesLeft:72, meterLaid:64, totalJoints:7, startJunction:'B1',endJunction:'B2',fittings:[{name:'Valve',qty:1}],customFields:[],notes:''},
-    {id:'d3',engineerId:'e1',assignmentId:'a1',date:'2026-04-02',pipeType:'SAI', diameter:'80mm', pipesUsed:15,pipesLeft:95, meterLaid:120,totalJoints:14,startJunction:'A2',endJunction:'A4',fittings:[{name:'Bend',qty:3},{name:'Reducer',qty:1}],customFields:[{fieldName:'Weather',fieldType:'text',value:'Sunny'}],notes:'Good progress'},
-    {id:'d4',engineerId:'e3',assignmentId:'a4',date:'2026-04-02',pipeType:'SAI', diameter:'80mm', pipesUsed:20,pipesLeft:180,meterLaid:160,totalJoints:18,startJunction:'C1',endJunction:'C3',fittings:[],customFields:[],notes:'New trench opened'},
-    {id:'d5',engineerId:'e1',assignmentId:'a3',date:'2026-04-03',pipeType:'SAI', diameter:'150mm',pipesUsed:5, pipesLeft:45, meterLaid:30, totalJoints:4, startJunction:'A4',endJunction:'A5',fittings:[{name:'Tee',qty:2}],customFields:[],notes:''}
+    {id:'d3',engineerId:'e1',assignmentId:'a1',date:'2026-04-02',pipeType:'SAI', diameter:'80mm', pipesUsed:15.5,pipesLeft:94, meterLaid:120,totalJoints:14,startJunction:'A2',endJunction:'A4',fittings:[{name:'Bend',qty:3},{name:'Reducer',qty:1}],customFields:[{fieldName:'Weather',fieldType:'text',value:'Sunny'}],notes:'Good progress'},
+    {id:'d4',engineerId:'e3',assignmentId:'a4',date:'2026-04-02',pipeType:'SAI', diameter:'80mm', pipesUsed:20, pipesLeft:180,meterLaid:160,totalJoints:18,startJunction:'C1',endJunction:'C3',fittings:[],customFields:[],notes:'New trench opened'},
+    {id:'d5',engineerId:'e1',assignmentId:'a3',date:'2026-04-03',pipeType:'SAI', diameter:'150mm',pipesUsed:5.5, pipesLeft:44.5, meterLaid:30, totalJoints:4, startJunction:'A4',endJunction:'A5',fittings:[{name:'Tee',qty:2}],customFields:[],notes:''}
   ]);
   LS.s('sef_targets',[
     {id:'t1',engineerId:'e1',month:'2026-04',targetMeters:500,targetPipes:80},
@@ -476,18 +449,15 @@ const D = {
   saveTargets:v=>LS.s('sef_targets',v),
   engineer:(id)=>D.engineers().find(e=>e.id===id)||null,
   pipe:(id)=>D.inventory().find(p=>p.id===id)||null,
-  assignment:(id)=>D.assignments().find(a=>a.id===id)||null,
-  // Total assigned qty from all assignments for a pipe (for inventory tracking)
+  assignment:(id)=>D.assignments().find(a=>a.id===a.id)||null,
   assignedQty:(pipeId)=>D.assignments().filter(a=>a.pipeId===pipeId).reduce((s,a)=>s+a.quantity,0),
   availQty:(pipeId)=>{const p=D.pipe(pipeId);return p?p.quantity-D.assignedQty(pipeId):0},
-  // Per-assignment remaining (assigned qty minus used from DPRs for that assignment)
-  assignmentUsed:(assignmentId)=>D.dprs().filter(d=>d.assignmentId===assignmentId).reduce((s,d)=>s+d.pipesUsed,0),
+  assignmentUsed:(assignmentId)=>D.dprs().filter(d=>d.assignmentId===assignmentId).reduce((s,d)=>s+(parseFloat(d.pipesUsed)||0),0),
   assignmentRemaining:(assignmentId)=>{
     const a=D.assignments().find(x=>x.id===assignmentId);
     if(!a) return 0;
     return Math.max(0, a.quantity - D.assignmentUsed(assignmentId));
   },
-  // Get all active assignments for an engineer with pipe info
   engActiveAssignments:(engId)=>{
     return D.assignments().filter(a=>a.engineerId===engId).map(a=>{
       const p=D.pipe(a.pipeId);
@@ -498,30 +468,21 @@ const D = {
   },
   engAssignments:(engId)=>D.assignments().filter(a=>a.engineerId===engId),
   engDprs:(engId)=>D.dprs().filter(d=>d.engineerId===engId),
-  engUsed:(engId)=>D.engDprs(engId).reduce((s,d)=>s+d.pipesUsed,0),
+  engUsed:(engId)=>D.engDprs(engId).reduce((s,d)=>s+(parseFloat(d.pipesUsed)||0),0),
   engMeters:(engId)=>D.engDprs(engId).reduce((s,d)=>s+d.meterLaid,0),
-  // Monthly balance data for inventory page
   monthlyBalance:(month)=>{
     const inv=D.inventory();
     const dprs=D.dprs().filter(d=>d.date.startsWith(month));
-    const prevMonth=getPrevMonth(month);
-    const prevDprs=D.dprs().filter(d=>d.date<month+'-01'||d.date.startsWith(prevMonth));
     return inv.map(p=>{
-      const issuedQty=D.assignedQty(p.pipeId||p.id); // total assigned
-      const usedQty=dprs.filter(d=>d.diameter===p.diameter&&d.pipeType===p.pipeType).reduce((s,d)=>s+d.pipesUsed,0);
-      const allUsed=D.dprs().filter(d=>d.diameter===p.diameter&&d.pipeType===p.pipeType&&d.date<month+'-01').reduce((s,d)=>s+d.pipesUsed,0);
-      const openingBalance=p.quantity-allUsed;
+      const issuedQty=D.assignedQty(p.id);
+      const usedQty=dprs.filter(d=>d.diameter===p.diameter&&d.pipeType===p.pipeType).reduce((s,d)=>s+(parseFloat(d.pipesUsed)||0),0);
+      const allUsed=D.dprs().filter(d=>d.diameter===p.diameter&&d.pipeType===p.pipeType&&d.date<month+'-01').reduce((s,d)=>s+(parseFloat(d.pipesUsed)||0),0);
+      const openingBalance=Math.max(0,p.quantity-allUsed);
       const remaining=Math.max(0,openingBalance-usedQty);
-      return{...p,openingBalance:Math.max(0,openingBalance),issuedQty:D.assignedQty(p.id),usedQty,remaining};
+      return{...p,openingBalance,issuedQty,usedQty,remaining};
     });
   }
 };
-
-function getPrevMonth(month){
-  const [y,m]=month.split('-').map(Number);
-  const d=new Date(y,m-2,1);
-  return d.toISOString().slice(0,7);
-}
 
 // ── AUTH ───────────────────────────────────────
 function doLogin(){
@@ -678,7 +639,6 @@ function navigate(page){
     'view-dprs':'DPR Records','view-stock':'Stock Levels','view-charts':'Performance Charts',
   };
   document.getElementById('tb-title').textContent=titles[page]||page;
-  currentPage=page;
   const ca=document.getElementById('content-area');
   ca.innerHTML='';
   const pages={
@@ -785,7 +745,7 @@ function buildNotifs(){
     const av=D.availQty(p.id);
     if(av<50) html+=`<div class="np-item"><span class="np-icon">⚠️</span><div><div class="np-text"><b>${p.pipeType} ${p.diameter}</b> low stock — ${av} available</div><div class="np-time">Inventory Alert</div></div></div>`;
   });
-  const td=today();
+  const td=new Date().toISOString().split('T')[0];
   const todayDprs=dprs.filter(d=>d.date===td);
   if(todayDprs.length) html+=`<div class="np-item"><span class="np-icon">✅</span><div><div class="np-text">${todayDprs.length} DPR(s) submitted today</div><div class="np-time">Today</div></div></div>`;
   if(!html) html='<div class="np-item"><span class="np-icon">✅</span><div><div class="np-text">All systems normal</div><div class="np-time">Now</div></div></div>';
@@ -845,12 +805,6 @@ function stockStatus(avail,total){
 function scNav(cls,icon,val,label,sub,page){
   return`<div class="stat-card ${cls}" onclick="navigate('${page}')"><div class="sc-icon">${icon}</div><div class="sc-val">${val}</div><div class="sc-label">${label}</div>${sub?`<div class="sc-sub">${sub}</div>`:''}<span class="sc-bg">${icon}</span><span class="sc-arrow">→</span></div>`;
 }
-function emini(lbl,val,color){
-  return`<div style="text-align:center;background:var(--surface2);padding:8px;border-radius:8px"><div style="font-family:var(--font-h);font-size:18px;font-weight:700;color:${color}">${val}</div><div style="font-size:10px;color:var(--text3)">${lbl}</div></div>`;
-}
-function ddetail(label,val,color){
-  return`<div style="background:var(--surface2);padding:10px;border-radius:8px;text-align:center"><div style="font-family:var(--font-h);font-size:20px;font-weight:700;color:${color}">${val}</div><div style="font-size:10px;color:var(--text3)">${label}</div></div>`;
-}
 
 // ══════════════════════════════════════════════
 //  ADMIN DASHBOARD
@@ -859,12 +813,12 @@ function renderAdminDash(ca){
   const engs=D.engineers();const inv=D.inventory();const asns=D.assignments();const dprs=D.dprs();
   const totalStock=inv.reduce((s,p)=>s+p.quantity,0);
   const totalAssigned=asns.reduce((s,a)=>s+a.quantity,0);
-  const totalUsed=dprs.reduce((s,d)=>s+d.pipesUsed,0);
+  const totalUsed=dprs.reduce((s,d)=>s+(parseFloat(d.pipesUsed)||0),0);
   const totalMeters=dprs.reduce((s,d)=>s+d.meterLaid,0);
   const activeEngs=engs.filter(e=>e.status==='active').length;
   const mth=thisMonth();
   const mthDprs=dprs.filter(d=>d.date.startsWith(mth));
-  const mthPipes=mthDprs.reduce((s,d)=>s+d.pipesUsed,0);
+  const mthPipes=mthDprs.reduce((s,d)=>s+(parseFloat(d.pipesUsed)||0),0);
   const mthMeters=mthDprs.reduce((s,d)=>s+d.meterLaid,0);
   const lowStock=inv.filter(p=>D.availQty(p.id)<50).length;
 
@@ -876,10 +830,10 @@ function renderAdminDash(ca){
   <div class="stat-grid">
     ${scNav('c-indigo','📦',totalStock,'Total Pipe Stock','All inventory','pg-inventory')}
     ${scNav('c-amber','🔗',totalAssigned,'Pipes Assigned','Distributed','pg-assignments')}
-    ${scNav('c-teal','📊',totalUsed,'Pipes Used (All Time)','Across all DPRs','pg-dprs')}
+    ${scNav('c-teal','📊',totalUsed.toFixed(1),'Pipes Used (All Time)','Across all DPRs','pg-dprs')}
     ${scNav('c-sky','📏',totalMeters.toFixed(0)+'m','Total Meters Laid','Cumulative','pg-reports')}
     ${scNav('c-green','👷',activeEngs,'Active Engineers',`of ${engs.length} total`,'pg-engineers')}
-    ${scNav('c-rose','📋',mthDprs.length,'This Month DPRs',`${mthPipes} pipes | ${mthMeters}m`,'pg-dprs')}
+    ${scNav('c-rose','📋',mthDprs.length,'This Month DPRs',`${mthPipes.toFixed(1)} pipes | ${mthMeters}m`,'pg-dprs')}
   </div>
   <div class="g2 mb22">
     <div class="card">
@@ -895,13 +849,13 @@ function renderAdminDash(ca){
     <div class="card">
       <div class="card-h"><h3>📦 Inventory Summary</h3><button class="btn btn-ghost btn-sm" onclick="navigate('pg-inventory')">View All →</button></div>
       <div class="card-b">
-        ${inv.slice(0,4).map(p=>{const av=D.availQty(p.id);const st=stockStatus(av,p.quantity);return`<div class="mb12"><div class="flex justify-between mb8"><span class="si-row ${st.cls}"><div class="si-dot"></div><span style="font-size:12.5px;font-weight:600">${p.pipeType} ${p.diameter}</span></span><span class="mono" style="font-size:11px;color:var(--text2)">${av} left</span></div><div class="prog-wrap"><div class="prog-bar ${st.prog}" style="width:${st.pct}%"></div></div></div>`;}).join('')}
+        ${inv.slice(0,4).map(p=>{const av=D.availQty(p.id);const st=stockStatus(av,p.quantity);return`<div class="mb12"><div class="flex justify-between mb8"><span class="si-row ${st.cls}"><div class="si-dot"></div><span style="font-size:12.5px;font-weight:600">${p.pipeType} ${p.diameter}</span></span><span class="mono" style="font-size:11px;color:var(--text2)">${av.toFixed(1)} left</span></div><div class="prog-wrap"><div class="prog-bar ${st.prog}" style="width:${st.pct}%"></div></div></div>`;}).join('')}
       </div>
     </div>
     <div class="card">
       <div class="card-h"><h3>👷 Engineer Overview</h3><button class="btn btn-ghost btn-sm" onclick="navigate('pg-engineers')">View All →</button></div>
       <div class="card-b">
-        ${engs.slice(0,4).map(e=>{const used=D.engUsed(e.id);const meters=D.engMeters(e.id);return`<div class="flex items-center gap8 mb12"><div style="width:32px;height:32px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;flex-shrink:0">${e.name[0]}</div><div style="flex:1"><div style="font-size:12.5px;font-weight:600">${e.name}</div><div style="font-size:10.5px;color:var(--text3)">${used} pipes · ${meters.toFixed(0)}m</div></div><span class="badge ${e.status==='active'?'b-teal':'b-rose'}">${e.status}</span></div>`;}).join('')}
+        ${engs.slice(0,4).map(e=>{const used=D.engUsed(e.id);const meters=D.engMeters(e.id);return`<div class="flex items-center gap8 mb12"><div style="width:32px;height:32px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;flex-shrink:0">${e.name[0]}</div><div style="flex:1"><div style="font-size:12.5px;font-weight:600">${e.name}</div><div style="font-size:10.5px;color:var(--text3)">${used.toFixed(1)} pipes · ${meters.toFixed(0)}m</div></div><span class="badge ${e.status==='active'?'b-teal':'b-rose'}">${e.status}</span></div>`;}).join('')}
       </div>
     </div>
   </div>
@@ -914,7 +868,7 @@ function renderAdminDash(ca){
       const ms=d.toISOString().slice(0,7);
       months.push(d.toLocaleString('en-IN',{month:'short',year:'2-digit'}));
       const mD=dprs.filter(x=>x.date.startsWith(ms));
-      mUsed.push(mD.reduce((s,d)=>s+d.pipesUsed,0));
+      mUsed.push(mD.reduce((s,d)=>s+(parseFloat(d.pipesUsed)||0),0));
       mMeters.push(mD.reduce((s,d)=>s+d.meterLaid,0));
     }
     mkChart('ch-monthly','bar',{
@@ -1005,1474 +959,9 @@ function renderMonthlyBalance(){
   const balData=D.monthlyBalance(mth);
   const tbody=document.getElementById('bal-tbody');
   if(!tbody) return;
-  // Group by pipeType + diameter for totals
   let totalOpen=0,totalIssued=0,totalUsed=0,totalRemain=0;
   tbody.innerHTML=balData.map(p=>{
     totalOpen+=p.openingBalance;totalIssued+=p.issuedQty;totalUsed+=p.usedQty;totalRemain+=p.remaining;
     const st=stockStatus(p.remaining,p.openingBalance||1);
     return`<tr>
-      <td><span class="badge ${p.pipeType==='SAI'?'b-indigo':'b-amber'}">${p.pipeType}</span></td>
-      <td><b>${p.diameter}</b></td>
-      <td>${p.material}</td>
-      <td class="mono fw7" style="color:var(--indigo2)">${p.openingBalance}</td>
-      <td class="mono" style="color:var(--amber2)">${p.issuedQty}</td>
-      <td class="mono" style="color:var(--rose)">${p.usedQty}</td>
-      <td class="mono fw7" style="color:${st.cls==='si-high'?'var(--teal)':st.cls==='si-med'?'var(--amber)':'var(--rose)'}">${p.remaining}</td>
-      <td><span class="badge ${st.cls==='si-high'?'b-teal':st.cls==='si-med'?'b-amber':'b-rose'}">${st.label}</span></td>
-    </tr>`;
-  }).join('');
-  // Total row
-  tbody.innerHTML+=`<tr class="total-row">
-    <td colspan="3" style="font-family:var(--font-h);font-size:12px;letter-spacing:.5px">TOTAL</td>
-    <td class="mono fw7" style="color:var(--indigo2)">${totalOpen}</td>
-    <td class="mono" style="color:var(--amber2)">${totalIssued}</td>
-    <td class="mono" style="color:var(--rose)">${totalUsed}</td>
-    <td class="mono fw7" style="color:var(--teal)">${totalRemain}</td>
-    <td></td>
-  </tr>`;
-}
-
-function filterInvTable(){
-  const inv=D.inventory();
-  const q=(document.getElementById('inv-search')?.value||'').toLowerCase();
-  const ft=document.getElementById('inv-f-type')?.value||'';
-  const filtered=inv.filter(p=>(!q||(p.pipeType+p.diameter+p.material).toLowerCase().includes(q))&&(!ft||p.pipeType===ft));
-  const el=document.getElementById('inv-count');if(el)el.textContent=`${filtered.length} items`;
-  const tbody=document.getElementById('inv-tbody');if(!tbody)return;
-  tbody.innerHTML=filtered.map((p,i)=>{
-    const av=D.availQty(p.id);const st=stockStatus(av,p.quantity);
-    return`<tr>
-      <td class="mono" style="color:var(--text3)">${i+1}</td>
-      <td><span class="badge ${p.pipeType==='SAI'?'b-indigo':'b-amber'}">${p.pipeType}</span></td>
-      <td><b>${p.diameter}</b></td><td>${p.material}</td>
-      <td class="mono fw7">${p.quantity}</td>
-      <td class="mono" style="color:var(--amber2)">${D.assignedQty(p.id)}</td>
-      <td class="mono"><span style="color:${st.cls==='si-high'?'var(--teal)':st.cls==='si-med'?'var(--amber)':'var(--rose)'};font-weight:700">${av}</span></td>
-      <td><span class="badge ${st.cls==='si-high'?'b-teal':st.cls==='si-med'?'b-amber':'b-rose'}">${st.label}</span></td>
-      <td class="mono" style="color:var(--text3)">${fmtDate(p.dateAdded)}</td>
-      <td><div class="t-actions">
-        <button class="btn btn-ghost btn-sm btn-icon" onclick="openEditPipeModal('${p.id}')" title="Edit">✏️</button>
-        <button class="btn btn-danger btn-sm btn-icon" onclick="deletePipe('${p.id}')" title="Delete">🗑️</button>
-      </div></td>
-    </tr>`;
-  }).join('')||`<tr><td colspan="10"><div class="empty"><div class="ei">📦</div><h3>No inventory found</h3></div></td></tr>`;
-}
-function openAddPipeModal(editId=null){
-  const p=editId?D.pipe(editId):{};
-  openModal(editId?'Edit Pipe':'Add Pipe',`
-    <div class="fg-row c2">
-      <div class="fg"><label>Pipe Type</label><select id="p-type"><option ${p.pipeType==='SAI'?'selected':''}>SAI</option><option ${p.pipeType==='SUEZ'?'selected':''}>SUEZ</option></select></div>
-      <div class="fg"><label>Diameter</label><input id="p-diam" value="${p.diameter||''}" placeholder="e.g. 80mm"/></div>
-    </div>
-    <div class="fg-row c2">
-      <div class="fg"><label>Material</label><select id="p-mat">
-        ${['PVC','HDPE','GI','CI','MS','DI','Concrete'].map(m=>`<option ${p.material===m?'selected':''}>${m}</option>`).join('')}
-      </select></div>
-      <div class="fg"><label>Quantity</label><input type="number" id="p-qty" min="0" value="${p.quantity||''}" placeholder="0"/></div>
-    </div>
-    <div class="fg"><label>Date Added</label><input type="date" id="p-date" value="${p.dateAdded||today()}"/></div>
-    <div class="fg"><label>Notes</label><textarea id="p-notes">${p.notes||''}</textarea></div>`,
-    `<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
-     <button class="btn btn-pri" onclick="savePipe('${editId||''}')">💾 Save</button>`
-  );
-}
-function openEditPipeModal(id){openAddPipeModal(id)}
-function savePipe(editId){
-  const pipeType=document.getElementById('p-type').value;
-  const diameter=document.getElementById('p-diam').value.trim();
-  const material=document.getElementById('p-mat').value;
-  const quantity=parseInt(document.getElementById('p-qty').value)||0;
-  const dateAdded=document.getElementById('p-date').value;
-  const notes=document.getElementById('p-notes').value.trim();
-  if(!diameter) return toast('Enter pipe diameter','err');
-  if(quantity<=0) return toast('Quantity must be > 0','err');
-  const inv=D.inventory();
-  if(editId){
-    const idx=inv.findIndex(p=>p.id===editId);
-    if(idx!==-1) inv[idx]={...inv[idx],pipeType,diameter,material,quantity,dateAdded,notes};
-    toast('Pipe updated','ok');
-  } else {
-    inv.push({id:uid(),pipeType,diameter,material,quantity,dateAdded,notes});
-    toast('Pipe added','ok');
-  }
-  D.saveInventory(inv);closeModal();
-  renderInventoryPage(document.getElementById('content-area'));
-}
-function deletePipe(id){
-  const p=D.pipe(id);if(!p)return;
-  if(D.assignedQty(id)>0){toast('Cannot delete — pipes assigned to engineers','err');return}
-  confirmDel(`Delete ${p.pipeType} ${p.diameter} (${p.material})?`,()=>{
-    D.saveInventory(D.inventory().filter(x=>x.id!==id));
-    toast('Pipe deleted','ok');
-    renderInventoryPage(document.getElementById('content-area'));
-    checkLowStock();
-  });
-}
-function exportInventoryCsv(){
-  const inv=D.inventory();
-  const rows=[['Pipe Type','Diameter','Material','Total Qty','Assigned','Available','Date Added','Notes']];
-  inv.forEach(p=>rows.push([p.pipeType,p.diameter,p.material,p.quantity,D.assignedQty(p.id),D.availQty(p.id),p.dateAdded,p.notes]));
-  downloadCsv(rows,'sef_inventory.csv');
-}
-
-// ══════════════════════════════════════════════
-//  ENGINEERS PAGE
-// ══════════════════════════════════════════════
-function renderEngineersPage(ca){
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head-row pg-head">
-    <div><h2>👷 Site Engineers</h2><p>Manage all engineers</p></div>
-    <button class="btn btn-pri" onclick="openAddEngModal()">+ Add Engineer</button>
-  </div>
-  <div class="filter-bar">
-    <input type="text" placeholder="🔍 Search engineers…" id="eng-search" oninput="filterEngTable()"/>
-    <select id="eng-f-status" onchange="filterEngTable()"><option value="">All Status</option><option value="active">Active</option><option value="inactive">Inactive</option></select>
-  </div>
-  <div class="g-auto" id="eng-grid"></div>
-  </div>`;
-  filterEngTable();
-}
-function filterEngTable(){
-  const engs=D.engineers();
-  const q=(document.getElementById('eng-search')?.value||'').toLowerCase();
-  const fs=document.getElementById('eng-f-status')?.value||'';
-  const filtered=engs.filter(e=>(!q||(e.name+e.empId+e.location).toLowerCase().includes(q))&&(!fs||e.status===fs));
-  const grid=document.getElementById('eng-grid');if(!grid)return;
-  grid.innerHTML=filtered.map(e=>{
-    const used=D.engUsed(e.id);const meters=D.engMeters(e.id);const dprs=D.engDprs(e.id).length;
-    return`<div class="eng-card ${e.status==='active'?'ac':'in'}">
-      <div class="flex items-center gap12 mb16" onclick="openEngDetailModal('${e.id}')" style="cursor:pointer">
-        <div style="width:46px;height:46px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;flex-shrink:0">${e.name[0]}</div>
-        <div style="flex:1"><div style="font-family:var(--font-h);font-size:15px;font-weight:700">${e.name}</div>
-        <div class="mono" style="font-size:10px;color:var(--text3)">${e.empId}</div>
-        <div style="font-size:11px;color:var(--text2)">${e.location}</div></div>
-        <span class="badge ${e.status==='active'?'b-teal':'b-rose'}">${e.status}</span>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
-        ${emini('Pipes Used',used,'var(--indigo2)')}
-        ${emini('Meters',meters.toFixed(0)+'m','var(--teal)')}
-        ${emini('DPRs',dprs,'var(--amber2)')}
-      </div>
-      <div style="font-size:11px;color:var(--text3);margin-bottom:12px">📅 Joined: ${fmtDate(e.joinDate)}</div>
-      <div class="flex gap8">
-        <button class="btn btn-ghost btn-sm" onclick="openEditEngModal('${e.id}')">✏️ Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteEngineer('${e.id}')">🗑️</button>
-        <button class="btn btn-success btn-sm" onclick="exportEngCsv('${e.id}')">⬇️</button>
-      </div>
-    </div>`;
-  }).join('')||`<div class="empty" style="grid-column:1/-1"><div class="ei">👷</div><h3>No engineers</h3></div>`;
-}
-function openAddEngModal(editId=null){
-  const e=editId?D.engineer(editId):{};
-  if(editId&&!e) return toast('Engineer not found','err');
-  openModal(editId?'Edit Engineer':'Add Engineer',`
-    <div class="fg-row c2">
-      <div class="fg"><label>Full Name</label><input id="en-name" value="${e?.name||''}" placeholder="e.g. Akhil Kumar"/></div>
-      <div class="fg"><label>Employee ID</label><input id="en-empid" value="${e?.empId||''}" placeholder="ENG-001"/></div>
-    </div>
-    <div class="fg-row c2">
-      <div class="fg"><label>Phone</label><input id="en-phone" value="${e?.phone||''}" placeholder="+91 XXXXX XXXXX"/></div>
-      <div class="fg"><label>Location / Site</label><input id="en-loc" value="${e?.location||''}" placeholder="Sector 5, Baddi"/></div>
-    </div>
-    <div class="fg-row c2">
-      <div class="fg"><label>Status</label><select id="en-status"><option value="active" ${e?.status==='active'?'selected':''}>Active</option><option value="inactive" ${e?.status==='inactive'?'selected':''}>Inactive</option></select></div>
-      <div class="fg"><label>Join Date</label><input type="date" id="en-join" value="${e?.joinDate||today()}"/></div>
-    </div>
-    <div class="fg"><label>Notes</label><textarea id="en-notes">${e?.notes||''}</textarea></div>`,
-    `<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
-     <button class="btn btn-pri" onclick="saveEngineer('${editId||''}')">💾 Save</button>`
-  );
-}
-function openEditEngModal(id){openAddEngModal(id)}
-function saveEngineer(editId){
-  const name=document.getElementById('en-name').value.trim();
-  const empId=document.getElementById('en-empid').value.trim();
-  const phone=document.getElementById('en-phone').value.trim();
-  const location=document.getElementById('en-loc').value.trim();
-  const status=document.getElementById('en-status').value;
-  const joinDate=document.getElementById('en-join').value;
-  const notes=document.getElementById('en-notes').value.trim();
-  if(!name) return toast('Enter engineer name','err');
-  if(!empId) return toast('Enter employee ID','err');
-  const engs=D.engineers();
-  if(editId){
-    const idx=engs.findIndex(e=>e.id===editId);
-    if(idx!==-1) engs[idx]={...engs[idx],name,empId,phone,location,status,joinDate,notes};
-    toast('Engineer updated','ok');
-  } else {
-    engs.push({id:uid(),name,empId,phone,location,status,joinDate,notes});
-    toast('Engineer added','ok');
-  }
-  D.saveEngineers(engs);closeModal();
-  renderEngineersPage(document.getElementById('content-area'));
-}
-function deleteEngineer(id){
-  const e=D.engineer(id);if(!e)return;
-  confirmDel(`Delete engineer "${e.name}"?`,()=>{
-    D.saveEngineers(D.engineers().filter(x=>x.id!==id));
-    toast('Engineer deleted','ok');
-    renderEngineersPage(document.getElementById('content-area'));
-  });
-}
-function openEngDetailModal(id){
-  const e=D.engineer(id);if(!e)return;
-  const used=D.engUsed(id);const meters=D.engMeters(id);
-  const dprs=D.engDprs(id);
-  openModal(`👷 ${e.name}`,`
-    <div class="highlight-box">
-      <div class="flex items-center gap12"><div style="width:48px;height:48px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff">${e.name[0]}</div>
-      <div><div style="font-family:var(--font-h);font-size:16px;font-weight:700">${e.name}</div><div class="mono" style="font-size:11px;color:var(--text3)">${e.empId}</div></div>
-      <span class="badge ${e.status==='active'?'b-teal':'b-rose'}" style="margin-left:auto">${e.status}</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
-      ${ddetail('Pipes Used',used,'var(--indigo2)')}${ddetail('Meters',meters.toFixed(0)+'m','var(--teal)')}${ddetail('DPRs',dprs.length,'var(--amber2)')}
-    </div>
-    <div style="font-size:12px;color:var(--text2)"><b>📍</b> ${e.location} &nbsp;|&nbsp; <b>📞</b> ${e.phone} &nbsp;|&nbsp; <b>📅</b> ${fmtDate(e.joinDate)}</div>
-    ${e.notes?`<div style="margin-top:12px;font-size:12px;color:var(--text3)">📝 ${e.notes}</div>`:''}`,
-    `<button class="btn btn-ghost" onclick="closeModal()">Close</button>
-     <button class="btn btn-pri" onclick="closeModal();openEditEngModal('${id}')">✏️ Edit</button>`
-  );
-}
-function exportEngCsv(engId){
-  const e=D.engineer(engId);if(!e)return;
-  const dprs=D.engDprs(engId);
-  const rows=[['Date','Pipe Type','Diameter','Pipes Used','Pipes Left','Meters Laid','Joints','Start','End','Fittings','Custom Fields','Notes']];
-  dprs.forEach(d=>rows.push([d.date,d.pipeType,d.diameter,d.pipesUsed,d.pipesLeft,d.meterLaid,d.totalJoints,d.startJunction,d.endJunction,(d.fittings||[]).map(f=>`${f.name}:${f.qty}`).join('; '),(d.customFields||[]).map(cf=>`${cf.fieldName}:${cf.value}`).join('; '),d.notes]));
-  downloadCsv(rows,`sef_${e.name.replace(/\s/g,'_')}.csv`);
-}
-
-// ══════════════════════════════════════════════
-//  ASSIGNMENTS PAGE
-// ══════════════════════════════════════════════
-function renderAssignmentsPage(ca){
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head-row pg-head">
-    <div><h2>🔗 Assignments</h2><p>Assign pipes to engineers</p></div>
-    <button class="btn btn-pri" onclick="openAssignModal()">+ New Assignment</button>
-  </div>
-  <div class="filter-bar">
-    <input type="text" placeholder="🔍 Search…" id="asn-search" oninput="filterAsnTable()"/>
-    <select id="asn-f-eng" onchange="filterAsnTable()">
-      <option value="">All Engineers</option>
-      ${D.engineers().map(e=>`<option value="${e.id}">${e.name}</option>`).join('')}
-    </select>
-  </div>
-  <div class="card">
-    <div class="card-h"><h3>Assignment Records</h3><span class="badge b-indigo" id="asn-count"></span></div>
-    <div class="card-b"><div class="t-wrap">
-      <table><thead><tr><th>#</th><th>Engineer</th><th>Pipe</th><th>Assigned</th><th>Used</th><th>Remaining</th><th>Date</th><th>Notes</th><th>Actions</th></tr></thead>
-      <tbody id="asn-tbody"></tbody></table>
-    </div></div>
-  </div>
-  </div>`;
-  filterAsnTable();
-}
-function filterAsnTable(){
-  const asns=D.assignments();
-  const q=(document.getElementById('asn-search')?.value||'').toLowerCase();
-  const fe=document.getElementById('asn-f-eng')?.value||'';
-  const filtered=asns.filter(a=>{
-    const e=D.engineer(a.engineerId);const p=D.pipe(a.pipeId);
-    const m=`${e?.name||''} ${p?.diameter||''} ${p?.pipeType||''}`.toLowerCase();
-    return(!q||m.includes(q))&&(!fe||a.engineerId===fe);
-  });
-  const el=document.getElementById('asn-count');if(el)el.textContent=`${filtered.length} records`;
-  const tbody=document.getElementById('asn-tbody');if(!tbody)return;
-  tbody.innerHTML=filtered.map((a,i)=>{
-    const e=D.engineer(a.engineerId);const p=D.pipe(a.pipeId);
-    const used=D.assignmentUsed(a.id);
-    const remaining=Math.max(0,a.quantity-used);
-    const st=stockStatus(remaining,a.quantity);
-    return`<tr>
-      <td class="mono" style="color:var(--text3)">${i+1}</td>
-      <td><div class="flex items-center gap8">
-        <div style="width:28px;height:28px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff">${e?e.name[0]:'?'}</div>
-        ${e?e.name:'Unknown'}
-      </div></td>
-      <td>${p?`<span class="badge ${p.pipeType==='SAI'?'b-indigo':'b-amber'}">${p.pipeType}</span> ${p.diameter} (${p.material})`:'–'}</td>
-      <td class="mono fw7">${a.quantity}</td>
-      <td class="mono" style="color:var(--rose)">${used}</td>
-      <td class="mono"><span style="color:${st.cls==='si-high'?'var(--teal)':st.cls==='si-med'?'var(--amber)':'var(--rose)'};font-weight:700">${remaining}</span></td>
-      <td class="mono" style="color:var(--text3)">${fmtDate(a.dateAssigned)}</td>
-      <td style="font-size:12px;color:var(--text2)">${a.notes||'–'}</td>
-      <td><div class="t-actions">
-        <button class="btn btn-ghost btn-sm btn-icon" onclick="openEditAssignModal('${a.id}')" title="Edit">✏️</button>
-        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteAssignment('${a.id}')" title="Delete">🗑️</button>
-      </div></td>
-    </tr>`;
-  }).join('')||`<tr><td colspan="9"><div class="empty"><div class="ei">🔗</div><h3>No assignments</h3></div></td></tr>`;
-}
-function openAssignModal(editId=null){
-  const a=editId?D.assignments().find(x=>x.id===editId):{};
-  const inv=D.inventory();
-  openModal(editId?'Edit Assignment':'New Assignment',`
-    <div class="fg"><label>Engineer</label>
-      <select id="as-eng">${D.engineers().map(e=>`<option value="${e.id}" ${a?.engineerId===e.id?'selected':''}>${e.name} (${e.empId})</option>`).join('')}</select>
-    </div>
-    <div class="fg"><label>Pipe Inventory</label>
-      <select id="as-pipe" onchange="updateAvailDisplay(this.value,'${editId||''}')">
-        ${inv.map(p=>{const av=D.availQty(p.id)+(editId&&a?.pipeId===p.id?(a.quantity||0):0);return`<option value="${p.id}" ${a?.pipeId===p.id?'selected':''}>${p.pipeType} ${p.diameter} (${p.material}) — Avail: ${av}</option>`}).join('')}
-      </select>
-    </div>
-    <div class="fg"><label>Quantity to Assign</label><input type="number" id="as-qty" min="1" value="${a?.quantity||''}" placeholder="0"/></div>
-    <div id="as-avail-info" style="font-size:12px;color:var(--teal);margin-bottom:10px"></div>
-    <div class="fg"><label>Date</label><input type="date" id="as-date" value="${a?.dateAssigned||today()}"/></div>
-    <div class="fg"><label>Notes</label><textarea id="as-notes">${a?.notes||''}</textarea></div>`,
-    `<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
-     <button class="btn btn-pri" onclick="saveAssignment('${editId||''}')">💾 Save</button>`
-  );
-  setTimeout(()=>{if(a?.pipeId)updateAvailDisplay(a.pipeId,editId||'')},0);
-}
-function openEditAssignModal(id){openAssignModal(id)}
-function updateAvailDisplay(pipeId,editId){
-  const a=editId?D.assignments().find(x=>x.id===editId):null;
-  const base=D.availQty(pipeId)+(a&&a.pipeId===pipeId?a.quantity:0);
-  const el=document.getElementById('as-avail-info');
-  if(el) el.textContent=`Available stock: ${base} units`;
-}
-function saveAssignment(editId){
-  const engineerId=document.getElementById('as-eng').value;
-  const pipeId=document.getElementById('as-pipe').value;
-  const quantity=parseInt(document.getElementById('as-qty').value)||0;
-  const dateAssigned=document.getElementById('as-date').value;
-  const notes=document.getElementById('as-notes').value.trim();
-  if(!engineerId) return toast('Select engineer','err');
-  if(!pipeId) return toast('Select pipe','err');
-  if(quantity<=0) return toast('Quantity must be > 0','err');
-  const asns=D.assignments();
-  const a=editId?asns.find(x=>x.id===editId):null;
-  const prevQty=a&&a.pipeId===pipeId?a.quantity:0;
-  const avail=D.availQty(pipeId)+prevQty;
-  if(quantity>avail){toast(`Only ${avail} units available`,'err');return}
-  if(editId){
-    const idx=asns.findIndex(x=>x.id===editId);
-    if(idx!==-1) asns[idx]={...asns[idx],engineerId,pipeId,quantity,dateAssigned,notes};
-    toast('Assignment updated','ok');
-  } else {
-    asns.push({id:uid(),engineerId,pipeId,quantity,dateAssigned,notes});
-    toast('Pipes assigned','ok');
-  }
-  D.saveAssignments(asns);closeModal();
-  renderAssignmentsPage(document.getElementById('content-area'));
-}
-function deleteAssignment(id){
-  const used=D.assignmentUsed(id);
-  if(used>0){toast(`Cannot delete — ${used} pipes already used in DPRs`,'err');return}
-  confirmDel('Delete this assignment? Stock will be returned.',()=>{
-    D.saveAssignments(D.assignments().filter(a=>a.id!==id));
-    toast('Assignment deleted, stock returned','ok');
-    renderAssignmentsPage(document.getElementById('content-area'));
-    checkLowStock();
-  });
-}
-
-// ══════════════════════════════════════════════
-//  DPR SYSTEM — IMPROVED WITH PIPE LINKING
-// ══════════════════════════════════════════════
-function renderAllDprsPage(ca){
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head-row pg-head">
-    <div><h2>📋 DPR Records</h2><p>Daily Progress Reports from all engineers</p></div>
-    <div class="flex gap8">
-      <button class="btn btn-ghost" onclick="exportDprsCsv()">⬇️ Export CSV</button>
-      <button class="btn btn-pri" onclick="openAdminDprModal()">+ Add DPR</button>
-    </div>
-  </div>
-  <div class="filter-bar">
-    <input type="text" placeholder="🔍 Search…" id="dpr-search" oninput="filterDprTable()"/>
-    <select id="dpr-f-eng" onchange="filterDprTable()">
-      <option value="">All Engineers</option>
-      ${D.engineers().map(e=>`<option value="${e.id}">${e.name}</option>`).join('')}
-    </select>
-    <input type="month" id="dpr-f-month" onchange="filterDprTable()" value="${thisMonth()}" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r10);padding:8px 13px;color:var(--text0)"/>
-    <select id="dpr-f-type" onchange="filterDprTable()"><option value="">All Types</option><option>SAI</option><option>SUEZ</option></select>
-  </div>
-  <div class="card">
-    <div class="card-h"><h3>DPR Records</h3><span class="badge b-indigo" id="dpr-count"></span></div>
-    <div class="card-b"><div class="t-wrap">
-      <table><thead><tr><th>#</th><th>Date</th><th>Engineer</th><th>Pipe Type</th><th>Diameter</th><th>Used</th><th>Left</th><th>Meters</th><th>Joints</th><th>Junctions</th><th>Actions</th></tr></thead>
-      <tbody id="dpr-tbody"></tbody></table>
-    </div></div>
-  </div>
-  </div>`;
-  filterDprTable();
-}
-function filterDprTable(){
-  const dprs=D.dprs();
-  const q=(document.getElementById('dpr-search')?.value||'').toLowerCase();
-  const fe=document.getElementById('dpr-f-eng')?.value||'';
-  const fm=document.getElementById('dpr-f-month')?.value||'';
-  const ft=document.getElementById('dpr-f-type')?.value||'';
-  const filtered=dprs.filter(d=>{
-    const e=D.engineer(d.engineerId);
-    const m=`${e?.name||''} ${d.pipeType} ${d.diameter}`.toLowerCase();
-    return(!q||m.includes(q))&&(!fe||d.engineerId===fe)&&(!fm||d.date.startsWith(fm))&&(!ft||d.pipeType===ft);
-  }).sort((a,b)=>b.date.localeCompare(a.date));
-  const el=document.getElementById('dpr-count');if(el)el.textContent=`${filtered.length} records`;
-  const tbody=document.getElementById('dpr-tbody');if(!tbody)return;
-  tbody.innerHTML=filtered.map((d,i)=>{
-    const e=D.engineer(d.engineerId);
-    return`<tr>
-      <td class="mono" style="color:var(--text3)">${i+1}</td>
-      <td class="mono">${fmtDate(d.date)}</td>
-      <td><div class="flex items-center gap8">
-        <div style="width:24px;height:24px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;color:#fff">${e?e.name[0]:'?'}</div>
-        <span style="font-size:12.5px">${e?e.name:'–'}</span>
-      </div></td>
-      <td><span class="badge ${d.pipeType==='SAI'?'b-indigo':'b-amber'}">${d.pipeType}</span></td>
-      <td><b>${d.diameter}</b></td>
-      <td class="mono" style="color:var(--rose)">${d.pipesUsed}</td>
-      <td class="mono" style="color:var(--teal)">${d.pipesLeft}</td>
-      <td class="mono" style="color:var(--sky)">${d.meterLaid}m</td>
-      <td class="mono">${d.totalJoints}</td>
-      <td style="font-size:11px;color:var(--text2)">${d.startJunction||''}→${d.endJunction||''}</td>
-      <td><div class="t-actions">
-        <button class="btn btn-ghost btn-sm btn-icon" onclick="viewDprDetail('${d.id}')" title="View">👁️</button>
-        <button class="btn btn-ghost btn-sm btn-icon" onclick="openEditDprModal('${d.id}')" title="Edit">✏️</button>
-        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteDpr('${d.id}')" title="Delete">🗑️</button>
-      </div></td>
-    </tr>`;
-  }).join('')||`<tr><td colspan="11"><div class="empty"><div class="ei">📋</div><h3>No DPRs found</h3></div></td></tr>`;
-}
-
-function viewDprDetail(id){
-  const d=D.dprs().find(x=>x.id===id);if(!d)return;
-  const e=D.engineer(d.engineerId);
-  const fittingsHtml=d.fittings&&d.fittings.length
-    ?d.fittings.map(f=>`<div class="flex justify-between" style="padding:5px 0;border-bottom:1px solid var(--border)"><span>${f.name}</span><span class="badge b-indigo">${f.qty}</span></div>`).join('')
-    :'<div style="color:var(--text3);font-size:12px">No fittings</div>';
-  const customHtml=d.customFields&&d.customFields.length
-    ?d.customFields.map(cf=>`<div class="flex justify-between" style="padding:5px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">${cf.fieldName}</span><span style="font-weight:600">${cf.value}</span></div>`).join('')
-    :'<div style="color:var(--text3);font-size:12px">No custom fields</div>';
-  openModal(`DPR: ${fmtDate(d.date)}`,`
-    <div class="highlight-box mb16">
-      <div class="flex items-center gap12 mb12">
-        <div style="width:42px;height:42px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff">${e?e.name[0]:'?'}</div>
-        <div><div style="font-weight:700">${e?e.name:'Unknown'}</div><div style="font-size:11px;color:var(--text3)">${fmtDate(d.date)}</div></div>
-        <span class="badge ${d.pipeType==='SAI'?'b-indigo':'b-amber'}" style="margin-left:auto">${d.pipeType} ${d.diameter}</span>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
-      ${ddetail('Pipes Used',d.pipesUsed,'var(--rose)')}${ddetail('Pipes Left',d.pipesLeft,'var(--teal)')}${ddetail('Meters',d.meterLaid+'m','var(--sky)')}${ddetail('Joints',d.totalJoints,'var(--amber2)')}
-    </div>
-    <div class="flex gap12 mb16">
-      <div class="highlight-box" style="flex:1;text-align:center"><div style="font-size:11px;color:var(--text3);margin-bottom:4px">START JUNCTION</div><div style="font-weight:700;font-size:16px">${d.startJunction||'–'}</div></div>
-      <div style="align-self:center;color:var(--text3);font-size:20px">→</div>
-      <div class="highlight-box" style="flex:1;text-align:center"><div style="font-size:11px;color:var(--text3);margin-bottom:4px">END JUNCTION</div><div style="font-weight:700;font-size:16px">${d.endJunction||'–'}</div></div>
-    </div>
-    <div class="g2"><div><h4 style="font-family:var(--font-h);font-size:13px;margin-bottom:8px">🔧 Fittings</h4>${fittingsHtml}</div>
-    <div><h4 style="font-family:var(--font-h);font-size:13px;margin-bottom:8px">🏷️ Custom Fields</h4>${customHtml}</div></div>
-    ${d.notes?`<div class="highlight-box mt16"><div style="font-size:11px;color:var(--text3);margin-bottom:4px">NOTES</div><div style="font-size:13px">${d.notes}</div></div>`:''}`,
-    `<button class="btn btn-ghost" onclick="closeModal()">Close</button>
-     <button class="btn btn-ghost btn-sm" onclick="closeModal();openEditDprModal('${id}')">✏️ Edit</button>`,{wide:true}
-  );
-}
-
-// ── FITTINGS SYSTEM (IMPROVED) ─────────────────
-// Standard fittings with dropdown + qty
-const STD_FITTINGS=['Bend','Tee','Valve','Reducer','Coupler','Other'];
-let fittingRowCounter=0;
-
-function buildFittingsSection(existFittings=[]){
-  fittingRowCounter=0;
-  // Build default rows for standard fittings that already have values
-  // Plus allow adding extra rows
-  const existMap={};
-  existFittings.forEach(f=>{existMap[f.name]=(existMap[f.name]||0)+f.qty});
-  // Show all std fittings as rows
-  const stdRows=STD_FITTINGS.map(name=>{
-    fittingRowCounter++;
-    const rId=fittingRowCounter;
-    const qty=existMap[name]||'';
-    return`<div class="fitting-row" id="frow-${rId}">
-      <select id="fn-${rId}" style="background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px">
-        ${STD_FITTINGS.map(s=>`<option ${s===name?'selected':''}>${s}</option>`).join('')}
-      </select>
-      <div style="font-size:11px;color:var(--text3);align-self:center">Qty:</div>
-      <input type="number" id="fq-${rId}" min="0" value="${qty}" placeholder="0" style="background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px;width:100%"/>
-      <button type="button" class="del-row-btn" onclick="removeFittingRow(${rId})">✕</button>
-    </div>`;
-  }).join('');
-  // Non-standard fittings as extra rows
-  const extraRows=existFittings.filter(f=>!STD_FITTINGS.includes(f.name)).map(f=>{
-    fittingRowCounter++;
-    const rId=fittingRowCounter;
-    return`<div class="fitting-row" id="frow-${rId}">
-      <select id="fn-${rId}" style="background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px">
-        ${STD_FITTINGS.map(s=>`<option ${s===f.name?'selected':''}>${s}</option>`).join('')}
-      </select>
-      <div style="font-size:11px;color:var(--text3);align-self:center">Qty:</div>
-      <input type="number" id="fq-${rId}" min="0" value="${f.qty}" placeholder="0" style="background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px;width:100%"/>
-      <button type="button" class="del-row-btn" onclick="removeFittingRow(${rId})">✕</button>
-    </div>`;
-  }).join('');
-  return`<div id="fittings-list">${stdRows}${extraRows}</div>
-  <button type="button" class="btn btn-ghost btn-sm mt8" onclick="addFittingRow()">+ Add Fitting</button>`;
-}
-
-function addFittingRow(){
-  fittingRowCounter++;
-  const rId=fittingRowCounter;
-  const html=`<div class="fitting-row" id="frow-${rId}">
-    <select id="fn-${rId}" style="background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px">
-      ${STD_FITTINGS.map(s=>`<option>${s}</option>`).join('')}
-    </select>
-    <div style="font-size:11px;color:var(--text3);align-self:center">Qty:</div>
-    <input type="number" id="fq-${rId}" min="0" value="" placeholder="0" style="background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px;width:100%"/>
-    <button type="button" class="del-row-btn" onclick="removeFittingRow(${rId})">✕</button>
-  </div>`;
-  document.getElementById('fittings-list').insertAdjacentHTML('beforeend',html);
-}
-
-function removeFittingRow(rId){
-  const el=document.getElementById(`frow-${rId}`);
-  if(el) el.remove();
-}
-
-function collectFittings(){
-  const fittings=[];
-  const list=document.getElementById('fittings-list');
-  if(!list) return fittings;
-  list.querySelectorAll('[id^="fn-"]').forEach(sel=>{
-    const rId=sel.id.slice(3);
-    const name=sel.value;
-    const qty=parseInt(document.getElementById(`fq-${rId}`)?.value||0)||0;
-    if(qty>0) fittings.push({name,qty});
-  });
-  return fittings;
-}
-
-// ── CUSTOM FIELDS ──────────────────────────────
-function buildCustomFieldsSection(existCustom=[]){
-  cfRowCount=0;
-  return`<div id="custom-fields-list">
-    ${existCustom.map(cf=>customFieldRow(cf.fieldName,cf.fieldType,cf.value)).join('')}
-  </div>
-  <button type="button" class="btn btn-ghost btn-sm mt8" onclick="addCustomFieldRow()">+ Add Custom Field</button>`;
-}
-function customFieldRow(name='',type='text',value=''){
-  cfRowCount++;
-  const rId=cfRowCount;
-  return`<div class="custom-field-row" id="cfr-${rId}">
-    <input id="cfn-${rId}" value="${name}" placeholder="Field name" style="background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px;width:100%"/>
-    <select id="cft-${rId}" style="background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px"><option value="text" ${type==='text'?'selected':''}>Text</option><option value="number" ${type==='number'?'selected':''}>Number</option></select>
-    <input id="cfv-${rId}" value="${value}" placeholder="Value" style="background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r10);padding:10px 13px;color:var(--text0);font-size:13.5px;width:100%"/>
-    <button type="button" class="del-row-btn" onclick="document.getElementById('cfr-${rId}').remove()">✕</button>
-  </div>`;
-}
-function addCustomFieldRow(){
-  document.getElementById('custom-fields-list').insertAdjacentHTML('beforeend',customFieldRow());
-}
-function collectCustomFields(){
-  const cfs=[];
-  document.querySelectorAll('[id^="cfn-"]').forEach(el=>{
-    const rId=el.id.slice(4);
-    const fieldName=el.value.trim();
-    const fieldType=document.getElementById(`cft-${rId}`)?.value||'text';
-    const value=document.getElementById(`cfv-${rId}`)?.value.trim()||'';
-    if(fieldName) cfs.push({fieldName,fieldType,value});
-  });
-  return cfs;
-}
-
-// ── DPR FORM BUILDER (ADMIN - any engineer) ───
-function buildDprForm(dpr=null, engId=null, engLocked=false){
-  const e=dpr||{};
-  const engOptions=engLocked&&engId
-    ?`<option value="${engId}" selected>${D.engineer(engId)?.name||''}</option>`
-    :D.engineers().map(en=>`<option value="${en.id}" ${e.engineerId===en.id?'selected':''}>${en.name}</option>`).join('');
-
-  // For admin form, show full manual entry + pipe assignment dropdown
-  const assignmentDropdown=engId
-    ?buildAssignmentDropdown(engId, e.assignmentId||'', true)
-    :`<div class="fg"><label>Assignment (select engineer first)</label>
-       <select id="df-asn" disabled><option>Select engineer above first</option></select>
-      </div>`;
-
-  return`
-    <div class="fg-row c2">
-      <div class="fg"><label>Engineer</label>
-        <select id="df-eng" ${engLocked?'disabled':''} onchange="onDprEngChange(this.value)">${engOptions}</select>
-      </div>
-      <div class="fg"><label>Date</label><input type="date" id="df-date" value="${e.date||today()}"/></div>
-    </div>
-    <div id="df-asn-wrap">
-      ${buildAssignmentDropdown(engId||(e.engineerId||''), e.assignmentId||'')}
-    </div>
-    <div id="df-pipe-info" class="pipe-sel-card" style="display:${e.assignmentId?'block':'none'}">
-      <div class="flex justify-between items-center mb8">
-        <span style="font-size:12px;font-weight:600;color:var(--text2)">SELECTED PIPE</span>
-        <span id="df-pipe-badge" class="badge b-indigo"></span>
-      </div>
-      <div id="df-avail-info" class="avail-info">📊 Select a pipe assignment to see availability</div>
-    </div>
-    <div class="fg-row c4">
-      <div class="fg"><label>Pipes Used</label><input type="number" id="df-used" min="0" value="${e.pipesUsed||''}" placeholder="0" oninput="updatePipesLeft()"/></div>
-      <div class="fg"><label>Pipes Left <span style="font-size:9px;color:var(--text3)">(auto)</span></label><input type="number" id="df-left" min="0" value="${e.pipesLeft||''}" placeholder="0" readonly style="opacity:.7;cursor:default"/></div>
-      <div class="fg"><label>Meter Laid</label><input type="number" id="df-meters" min="0" step="0.1" value="${e.meterLaid||''}" placeholder="0.0"/></div>
-      <div class="fg"><label>Total Joints</label><input type="number" id="df-joints" min="0" value="${e.totalJoints||''}" placeholder="0"/></div>
-    </div>
-    <hr class="section-divider"/>
-    <div style="font-family:var(--font-h);font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text1)">📍 Pipe Laid Route <span style="color:var(--rose);font-size:11px">*required</span></div>
-    <div class="fg-row c2">
-      <div class="fg"><label>Start Junction</label><input id="df-sj" value="${e.startJunction||''}" placeholder="e.g. A1 or MH-01"/></div>
-      <div class="fg"><label>End Junction</label><input id="df-ej" value="${e.endJunction||''}" placeholder="e.g. A2 or MH-02"/></div>
-    </div>
-    <hr class="section-divider"/>
-    <div style="font-family:var(--font-h);font-size:13px;font-weight:700;margin-bottom:10px">🔧 Fittings Used</div>
-    ${buildFittingsSection(e.fittings||[])}
-    <hr class="section-divider"/>
-    <div style="font-family:var(--font-h);font-size:13px;font-weight:700;margin-bottom:10px">🏷️ Custom Fields</div>
-    ${buildCustomFieldsSection(e.customFields||[])}
-    <div class="fg mt16"><label>Notes</label><textarea id="df-notes">${e.notes||''}</textarea></div>`;
-}
-
-function buildAssignmentDropdown(engId, selectedAsnId='', returnHtml=false){
-  const asns=engId?D.engActiveAssignments(engId):[];
-  const html=`<div class="fg"><label>Assigned Pipe <span style="color:var(--rose);font-size:9px">*required</span></label>
-    <select id="df-asn" onchange="onDprAsnChange(this.value)">
-      <option value="">— Select Assigned Pipe —</option>
-      ${asns.map(a=>`<option value="${a.id}" ${a.id===selectedAsnId?'selected':''}>${a.pipe.pipeType} ${a.pipe.diameter} (${a.pipe.material}) — ${a.remaining} remaining of ${a.quantity}</option>`).join('')}
-    </select>
-  </div>`;
-  if(returnHtml) return html;
-  const wrap=document.getElementById('df-asn-wrap');
-  if(wrap) wrap.innerHTML=html;
-  if(selectedAsnId) setTimeout(()=>onDprAsnChange(selectedAsnId),50);
-}
-
-function onDprEngChange(engId){
-  buildAssignmentDropdown(engId,'');
-  document.getElementById('df-pipe-info').style.display='none';
-  const leftEl=document.getElementById('df-left');
-  if(leftEl) leftEl.value='';
-}
-
-function onDprAsnChange(asnId){
-  const infoBox=document.getElementById('df-pipe-info');
-  const availInfo=document.getElementById('df-avail-info');
-  const badge=document.getElementById('df-pipe-badge');
-  if(!asnId){
-    if(infoBox) infoBox.style.display='none';
-    return;
-  }
-  const a=D.engActiveAssignments(null).find(x=>x.id===asnId)||
-    D.assignments().map(a=>{
-      const p=D.pipe(a.pipeId);const used=D.assignmentUsed(a.id);const remaining=Math.max(0,a.quantity-used);
-      return{...a,pipe:p,used,remaining};
-    }).find(x=>x.id===asnId);
-  if(!a||!a.pipe){
-    if(infoBox) infoBox.style.display='none';
-    return;
-  }
-  if(infoBox) infoBox.style.display='block';
-  if(badge) badge.textContent=`${a.pipe.pipeType} ${a.pipe.diameter}`;
-  if(availInfo){
-    const cls=a.remaining<20?'danger':a.remaining<50?'warn':'';
-    availInfo.className=`avail-info${cls?' '+cls:''}`;
-    availInfo.textContent=`📦 Assigned: ${a.quantity} | Used: ${a.used} | Remaining: ${a.remaining} pipes`;
-  }
-  updatePipesLeft();
-}
-
-function updatePipesLeft(){
-  const asnId=document.getElementById('df-asn')?.value;
-  const usedVal=parseInt(document.getElementById('df-used')?.value)||0;
-  const leftEl=document.getElementById('df-left');
-  if(!leftEl) return;
-  if(!asnId){leftEl.value='';return}
-  const a=D.assignments().find(x=>x.id===asnId);
-  if(!a){leftEl.value='';return}
-  const used=D.assignmentUsed(asnId);
-  const remaining=Math.max(0,a.quantity-used);
-  leftEl.value=Math.max(0,remaining-usedVal);
-}
-
-function collectDprData(engOverride=null){
-  const engineerId=engOverride||document.getElementById('df-eng')?.value;
-  const assignmentId=document.getElementById('df-asn')?.value||'';
-  const date=document.getElementById('df-date')?.value||'';
-  // Get pipe info from assignment
-  let pipeType='',diameter='';
-  if(assignmentId){
-    const a=D.assignment(assignmentId);
-    const p=a?D.pipe(a.pipeId):null;
-    if(p){pipeType=p.pipeType;diameter=p.diameter}
-  }
-  const pipesUsed=parseInt(document.getElementById('df-used')?.value)||0;
-  const pipesLeft=parseInt(document.getElementById('df-left')?.value)||0;
-  const meterLaid=parseFloat(document.getElementById('df-meters')?.value)||0;
-  const totalJoints=parseInt(document.getElementById('df-joints')?.value)||0;
-  const startJunction=document.getElementById('df-sj')?.value.trim()||'';
-  const endJunction=document.getElementById('df-ej')?.value.trim()||'';
-  const notes=document.getElementById('df-notes')?.value.trim()||'';
-  const fittings=collectFittings();
-  const customFields=collectCustomFields();
-  return{engineerId,assignmentId,date,pipeType,diameter,pipesUsed,pipesLeft,meterLaid,totalJoints,startJunction,endJunction,fittings,customFields,notes};
-}
-
-function openAdminDprModal(editId=null){
-  const d=editId?D.dprs().find(x=>x.id===editId):null;
-  fittingRowCounter=0;cfRowCount=0;
-  openModal(editId?'Edit DPR':'Add DPR',buildDprForm(d),
-    `<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
-     <button class="btn btn-pri" onclick="saveDprAdmin('${editId||''}')">💾 Save DPR</button>`,
-    {wide:true}
-  );
-  if(d?.engineerId) setTimeout(()=>onDprAsnChange(d.assignmentId||''),100);
-}
-function openEditDprModal(id){openAdminDprModal(id)}
-function saveDprAdmin(editId){
-  const data=collectDprData();
-  if(!data.engineerId) return toast('Select engineer','err');
-  saveDprCore(data,editId);
-}
-
-function saveDprCore(data,editId=null){
-  if(!data.date) return toast('Select date','err');
-  if(!data.assignmentId) return toast('Select an assigned pipe','err');
-  if(!data.startJunction) return toast('Enter Start Junction','err');
-  if(!data.endJunction) return toast('Enter End Junction','err');
-  if(data.pipesUsed<0||data.meterLaid<0) return toast('No negative values allowed','err');
-  if(data.pipesUsed===0) return toast('Pipes used cannot be 0','err');
-  // Validate against assignment remaining
-  const a=D.assignment(data.assignmentId);
-  if(!a) return toast('Assignment not found','err');
-  const prevUsedByThisDpr=editId?D.dprs().find(d=>d.id===editId)?.pipesUsed||0:0;
-  const currentUsed=D.assignmentUsed(data.assignmentId)-prevUsedByThisDpr;
-  const available=a.quantity-currentUsed;
-  if(data.pipesUsed>available){
-    toast(`Only ${available} pipes remaining in this assignment`,'err');
-    return;
-  }
-  const dprs=D.dprs();
-  if(editId){
-    const idx=dprs.findIndex(d=>d.id===editId);
-    if(idx!==-1) dprs[idx]={...dprs[idx],...data};
-    toast('DPR updated ✔','ok');
-  } else {
-    dprs.push({id:uid(),...data});
-    toast('DPR submitted successfully ✔','ok');
-  }
-  D.saveDprs(dprs);
-  closeModal();
-  // Real-time sync: refresh current page
-  const ca=document.getElementById('content-area');
-  if(currentPage==='pg-dprs') renderAllDprsPage(ca);
-  else if(currentPage==='eng-dpr') renderEngDprForm(ca);
-  else if(currentPage==='dash-eng') renderEngDash(ca);
-  else if(currentPage==='dash-admin') renderAdminDash(ca);
-  else if(currentPage==='eng-pipes') renderEngPipes(ca);
-  else if(currentPage==='eng-reports') renderEngReportsPage(ca);
-  else if(currentPage==='pg-assignments') renderAssignmentsPage(ca);
-  checkLowStock();
-}
-
-function deleteDpr(id){
-  confirmDel('Delete this DPR record? Usage will be reversed.',()=>{
-    D.saveDprs(D.dprs().filter(d=>d.id!==id));
-    toast('DPR deleted','ok');
-    filterDprTable();
-    checkLowStock();
-  });
-}
-function exportDprsCsv(){
-  const dprs=D.dprs();
-  const rows=[['Date','Engineer','Pipe Type','Diameter','Assignment ID','Pipes Used','Pipes Left','Meters Laid','Joints','Start Junction','End Junction','Fittings','Custom Fields','Notes']];
-  dprs.forEach(d=>{const e=D.engineer(d.engineerId);rows.push([d.date,e?.name||'',d.pipeType,d.diameter,d.assignmentId,d.pipesUsed,d.pipesLeft,d.meterLaid,d.totalJoints,d.startJunction,d.endJunction,(d.fittings||[]).map(f=>`${f.name}:${f.qty}`).join('; '),(d.customFields||[]).map(cf=>`${cf.fieldName}:${cf.value}`).join('; '),d.notes])});
-  downloadCsv(rows,'sef_dprs.csv');
-}
-
-// ══════════════════════════════════════════════
-//  TARGETS
-// ══════════════════════════════════════════════
-function renderTargetsPage(ca){
-  const targets=D.targets();const engs=D.engineers();const dprs=D.dprs();
-  const mth=thisMonth();
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head-row pg-head">
-    <div><h2>🎯 Targets</h2><p>Monthly performance targets</p></div>
-    <button class="btn btn-pri" onclick="openTargetModal()">+ Set Target</button>
-  </div>
-  <div class="g-auto" id="targets-grid"></div>
-  </div>`;
-  document.getElementById('targets-grid').innerHTML=engs.map(e=>{
-    const tgt=targets.find(t=>t.engineerId===e.id&&t.month===mth)||{targetMeters:0,targetPipes:0};
-    const mthDprs=dprs.filter(d=>d.engineerId===e.id&&d.date.startsWith(mth));
-    const achMeters=mthDprs.reduce((s,d)=>s+d.meterLaid,0);
-    const achPipes=mthDprs.reduce((s,d)=>s+d.pipesUsed,0);
-    const mPct=tgt.targetMeters?Math.min(100,Math.round(achMeters/tgt.targetMeters*100)):0;
-    const pPct=tgt.targetPipes?Math.min(100,Math.round(achPipes/tgt.targetPipes*100)):0;
-    return`<div class="card">
-      <div class="card-h"><h3>${e.name}</h3><span class="badge b-gray">${mth}</span></div>
-      <div class="card-b">
-        <div class="mb16">
-          <div class="flex justify-between mb8"><span style="font-size:12px;color:var(--text2)">Meters Laid</span><span class="mono" style="font-size:12px">${achMeters}m / ${tgt.targetMeters}m</span></div>
-          <div class="prog-wrap"><div class="prog-bar ${mPct>=80?'prog-teal':mPct>=50?'prog-indigo':'prog-amber'}" style="width:${mPct}%"></div></div>
-          <div style="font-size:11px;color:var(--text3);margin-top:4px">${mPct}% achieved</div>
-        </div>
-        <div class="mb16">
-          <div class="flex justify-between mb8"><span style="font-size:12px;color:var(--text2)">Pipes Used</span><span class="mono" style="font-size:12px">${achPipes} / ${tgt.targetPipes}</span></div>
-          <div class="prog-wrap"><div class="prog-bar ${pPct>=80?'prog-teal':pPct>=50?'prog-indigo':'prog-rose'}" style="width:${pPct}%"></div></div>
-        </div>
-        <button class="btn btn-ghost btn-sm w-full" onclick="openTargetModal('${e.id}')">✏️ Set/Edit Target</button>
-      </div>
-    </div>`;
-  }).join('')||`<div class="empty" style="grid-column:1/-1"><div class="ei">🎯</div><h3>No engineers</h3></div>`;
-}
-function openTargetModal(engId=null){
-  const mth=thisMonth();const engs=D.engineers();
-  const tgt=engId?D.targets().find(t=>t.engineerId===engId&&t.month===mth):null;
-  openModal('Set Monthly Target',`
-    <div class="fg"><label>Engineer</label>
-      <select id="tg-eng">${engs.map(e=>`<option value="${e.id}" ${engId===e.id?'selected':''}>${e.name}</option>`).join('')}</select>
-    </div>
-    <div class="fg"><label>Month</label><input type="month" id="tg-month" value="${mth}"/></div>
-    <div class="fg-row c2">
-      <div class="fg"><label>Target Meters</label><input type="number" id="tg-meters" min="0" value="${tgt?.targetMeters||''}" placeholder="e.g. 500"/></div>
-      <div class="fg"><label>Target Pipes</label><input type="number" id="tg-pipes" min="0" value="${tgt?.targetPipes||''}" placeholder="e.g. 100"/></div>
-    </div>`,
-    `<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
-     <button class="btn btn-pri" onclick="saveTarget()">💾 Save</button>`
-  );
-}
-function saveTarget(){
-  const engineerId=document.getElementById('tg-eng').value;
-  const month=document.getElementById('tg-month').value;
-  const targetMeters=parseInt(document.getElementById('tg-meters').value)||0;
-  const targetPipes=parseInt(document.getElementById('tg-pipes').value)||0;
-  if(!engineerId||!month) return toast('Fill all fields','err');
-  const targets=D.targets();
-  const idx=targets.findIndex(t=>t.engineerId===engineerId&&t.month===month);
-  if(idx!==-1) targets[idx]={...targets[idx],targetMeters,targetPipes};
-  else targets.push({id:uid(),engineerId,month,targetMeters,targetPipes});
-  D.saveTargets(targets);toast('Target saved','ok');closeModal();
-  renderTargetsPage(document.getElementById('content-area'));
-}
-
-// ══════════════════════════════════════════════
-//  REPORTS (ADMIN)
-// ══════════════════════════════════════════════
-function renderReportsPage(ca){
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head"><h2>📊 Reports & Export</h2><p>Generate and export comprehensive reports</p></div>
-  <div class="g3 mb22">
-    <div class="card" onclick="exportMonthlyReport()" style="cursor:pointer">
-      <div class="card-b" style="text-align:center;padding:32px">
-        <div style="font-size:48px;margin-bottom:12px">📅</div>
-        <h3 style="font-family:var(--font-h);font-size:16px;margin-bottom:8px">Monthly Report</h3>
-        <p style="color:var(--text2);font-size:12px;margin-bottom:16px">Full month DPR data with custom fields</p>
-        <button class="btn btn-pri">Download CSV ⬇️</button>
-      </div>
-    </div>
-    <div class="card" onclick="exportInventoryCsv()" style="cursor:pointer">
-      <div class="card-b" style="text-align:center;padding:32px">
-        <div style="font-size:48px;margin-bottom:12px">📦</div>
-        <h3 style="font-family:var(--font-h);font-size:16px;margin-bottom:8px">Inventory Report</h3>
-        <p style="color:var(--text2);font-size:12px;margin-bottom:16px">Current stock levels and assignments</p>
-        <button class="btn btn-amber">Download CSV ⬇️</button>
-      </div>
-    </div>
-    <div class="card" onclick="exportDprsCsv()" style="cursor:pointer">
-      <div class="card-b" style="text-align:center;padding:32px">
-        <div style="font-size:48px;margin-bottom:12px">📋</div>
-        <h3 style="font-family:var(--font-h);font-size:16px;margin-bottom:8px">All DPRs Export</h3>
-        <p style="color:var(--text2);font-size:12px;margin-bottom:16px">All daily reports with fittings and custom data</p>
-        <button class="btn btn-ghost">Download CSV ⬇️</button>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-h"><h3>Per Engineer Export</h3></div>
-    <div class="card-b">
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
-        ${D.engineers().map(e=>`<div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r10);padding:16px;text-align:center">
-          <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;margin:0 auto 10px">${e.name[0]}</div>
-          <div style="font-weight:600;margin-bottom:8px;font-size:13px">${e.name}</div>
-          <button class="btn btn-ghost btn-sm w-full" onclick="exportEngCsv('${e.id}')">⬇️ Export</button>
-        </div>`).join('')}
-      </div>
-    </div>
-  </div>
-  </div>`;
-}
-function exportMonthlyReport(){
-  const mth=thisMonth();
-  const dprs=D.dprs().filter(d=>d.date.startsWith(mth));
-  const rows=[['Date','Engineer','Pipe Type','Diameter','Assignment ID','Pipes Used','Pipes Left','Meters Laid','Joints','Start','End','Fittings','Custom Fields','Notes']];
-  dprs.forEach(d=>{const e=D.engineer(d.engineerId);rows.push([d.date,e?.name||'',d.pipeType,d.diameter,d.assignmentId,d.pipesUsed,d.pipesLeft,d.meterLaid,d.totalJoints,d.startJunction,d.endJunction,(d.fittings||[]).map(f=>`${f.name}:${f.qty}`).join('; '),(d.customFields||[]).map(cf=>`${cf.fieldName}:${cf.value}`).join('; '),d.notes])});
-  downloadCsv(rows,`sef_monthly_${mth}.csv`);
-}
-
-// ══════════════════════════════════════════════
-//  ENGINEER PORTAL
-// ══════════════════════════════════════════════
-function getMyEngineer(){
-  if(selectedEngineerId){
-    const eng=D.engineer(selectedEngineerId);
-    if(eng) return eng;
-  }
-  return D.engineers().find(e=>e.status==='active')||D.engineers()[0]||null;
-}
-
-function renderEngDash(ca){
-  const me=getMyEngineer();
-  if(!me){ca.innerHTML='<div class="empty" style="margin-top:60px"><div class="ei">⚠️</div><h3>No engineer profile</h3><p>Contact your admin</p></div>';return}
-  const asns=D.engAssignments(me.id);const dprs=D.engDprs(me.id);
-  const mth=thisMonth();const mthDprs=dprs.filter(d=>d.date.startsWith(mth));
-  const used=D.engUsed(me.id);const meters=D.engMeters(me.id);
-  const mUsed=mthDprs.reduce((s,d)=>s+d.pipesUsed,0);
-  const mMeters=mthDprs.reduce((s,d)=>s+d.meterLaid,0);
-  const tgt=D.targets().find(t=>t.engineerId===me.id&&t.month===mth)||{targetMeters:0,targetPipes:0};
-  const mPct=tgt.targetMeters?Math.min(100,Math.round(mMeters/tgt.targetMeters*100)):0;
-  const activeAsns=D.engActiveAssignments(me.id).filter(a=>a.remaining>0);
-
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head"><h2>${greeting()}, ${me.name} 👷</h2>
-    <p style="color:var(--text2);font-size:13px">${new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</p>
-  </div>
-  <div class="stat-grid">
-    ${scNav('c-indigo','🔩',used,'Total Pipes Used','All time','eng-dpr')}
-    ${scNav('c-teal','📏',meters.toFixed(0)+'m','Meters Laid','All time','eng-reports')}
-    ${scNav('c-amber','📋',dprs.length,'Total DPRs','Submitted','eng-reports')}
-    ${scNav('c-rose','📅',mthDprs.length,'This Month DPRs',`${mUsed} pipes | ${mMeters}m`,'eng-dpr')}
-  </div>
-  <div class="g2 mb22">
-    <div class="card">
-      <div class="card-h"><h3>🎯 Monthly Target</h3><span class="badge b-gray">${mth}</span></div>
-      <div class="card-b">
-        <div class="mb16">
-          <div class="flex justify-between mb8"><span style="font-size:12px;color:var(--text2)">Meters: ${mMeters}m / ${tgt.targetMeters}m</span><span class="mono" style="font-size:12px">${mPct}%</span></div>
-          <div class="prog-wrap"><div class="prog-bar ${mPct>=80?'prog-teal':mPct>=50?'prog-indigo':'prog-amber'}" style="width:${mPct}%"></div></div>
-        </div>
-        <div class="flex gap8 mt12">
-          <button class="btn btn-pri" onclick="navigate('eng-dpr')">📝 Submit DPR</button>
-          <button class="btn btn-ghost" onclick="navigate('eng-pipes')">🔧 My Pipes</button>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-h"><h3>📦 My Assigned Pipes</h3><span class="badge b-indigo">${activeAsns.length} active</span></div>
-      <div class="card-b">
-        ${activeAsns.length?activeAsns.map(a=>{
-          const st=stockStatus(a.remaining,a.quantity);
-          return`<div class="mb12">
-            <div class="flex justify-between mb8">
-              <span style="font-weight:600;font-size:13px">${a.pipe.pipeType} ${a.pipe.diameter}</span>
-              <span class="badge ${st.cls==='si-high'?'b-teal':st.cls==='si-med'?'b-amber':'b-rose'}">${a.remaining} left</span>
-            </div>
-            <div class="prog-wrap"><div class="prog-bar ${st.prog}" style="width:${a.quantity>0?Math.round(a.remaining/a.quantity*100):0}%"></div></div>
-            <div style="font-size:10px;color:var(--text3);margin-top:3px">Assigned: ${a.quantity} | Used: ${a.used}</div>
-          </div>`;
-        }).join(''):'<div class="empty" style="padding:20px"><div class="ei" style="font-size:32px">🔧</div><p>No pipes assigned</p></div>'}
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-h"><h3>📋 Recent DPRs</h3><button class="btn btn-ghost btn-sm" onclick="navigate('eng-reports')">View All →</button></div>
-    <div class="card-b"><div class="t-wrap">
-      <table><thead><tr><th>Date</th><th>Type</th><th>Diameter</th><th>Used</th><th>Meters</th><th>Junctions</th></tr></thead>
-      <tbody>${dprs.slice(-5).reverse().map(d=>`<tr>
-        <td class="mono">${fmtDate(d.date)}</td>
-        <td><span class="badge ${d.pipeType==='SAI'?'b-indigo':'b-amber'}">${d.pipeType}</span></td>
-        <td><b>${d.diameter}</b></td>
-        <td class="mono" style="color:var(--rose)">${d.pipesUsed}</td>
-        <td class="mono" style="color:var(--sky)">${d.meterLaid}m</td>
-        <td style="font-size:11px;color:var(--text2)">${d.startJunction||''}→${d.endJunction||''}</td>
-      </tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--text3)">No DPRs submitted</td></tr>'}
-      </tbody></table>
-    </div></div>
-  </div>
-  </div>`;
-}
-
-function renderEngPipes(ca){
-  const me=getMyEngineer();
-  const asns=D.engActiveAssignments(me?.id||'');
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head"><h2>🔧 My Pipes</h2><p>Your assigned pipe inventory — live balance</p></div>
-  <div class="g-auto">
-    ${asns.length?asns.map(a=>{
-      const st=stockStatus(a.remaining,a.quantity);
-      const pct=a.quantity>0?Math.round(a.remaining/a.quantity*100):0;
-      return`<div class="card">
-        <div class="card-h">
-          <h3>${a.pipe.pipeType} ${a.pipe.diameter}</h3>
-          <span class="badge ${st.cls==='si-high'?'b-teal':st.cls==='si-med'?'b-amber':'b-rose'}">${st.label}</span>
-        </div>
-        <div class="card-b">
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
-            ${emini('Assigned',a.quantity,'var(--indigo2)')}
-            ${emini('Used',a.used,'var(--rose)')}
-            ${emini('Remaining',a.remaining,'var(--teal)')}
-          </div>
-          <div class="prog-wrap"><div class="prog-bar ${st.prog}" style="width:${pct}%"></div></div>
-          <div class="flex justify-between mt8" style="font-size:11px;color:var(--text3)">
-            <span>${a.pipe.material} · ${pct}% remaining</span>
-            <span>Assigned: ${fmtDate(a.dateAssigned)}</span>
-          </div>
-          ${a.remaining===0?`<div style="margin-top:10px;padding:8px;background:var(--rose-dim);border-radius:8px;font-size:11px;color:var(--rose);text-align:center">⚠️ All pipes used — contact admin for more</div>`:''}
-        </div>
-      </div>`;
-    }).join(''):'<div class="empty" style="grid-column:1/-1"><div class="ei">🔧</div><h3>No pipes assigned</h3><p>Contact admin to assign pipes</p></div>'}
-  </div>
-  </div>`;
-}
-
-// ── ENGINEER DPR FORM (LINKED TO ASSIGNMENTS) ──
-function renderEngDprForm(ca){
-  const me=getMyEngineer();
-  fittingRowCounter=0;cfRowCount=0;
-  const activeAsns=me?D.engActiveAssignments(me.id):[];
-  const hasAssignments=activeAsns.length>0;
-
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head"><h2>📝 Submit DPR</h2><p>Daily Progress Report — select from your assigned pipes</p></div>
-  ${!hasAssignments?`<div class="card"><div class="card-b"><div class="empty" style="padding:40px"><div class="ei">🔧</div><h3>No Active Pipe Assignments</h3><p>You have no pipes assigned with remaining balance. Please contact your admin.</p></div></div></div>`:`
-  <div class="card">
-    <div class="card-h"><h3>New DPR Entry</h3><span class="badge b-teal">${me?.name||''}</span></div>
-    <div class="card-b">
-      <div class="fg"><label>Date</label><input type="date" id="df-date" value="${today()}"/></div>
-      
-      <div class="fg"><label>Assigned Pipe <span style="color:var(--rose);font-size:9px">*required</span></label>
-        <select id="df-asn" onchange="onEngDprAsnChange(this.value)">
-          <option value="">— Select Assigned Pipe —</option>
-          ${activeAsns.map(a=>`<option value="${a.id}">${a.pipe.pipeType} ${a.pipe.diameter} (${a.pipe.material}) — ${a.remaining} remaining</option>`).join('')}
-        </select>
-      </div>
-
-      <div id="eng-pipe-info" style="display:none" class="pipe-sel-card mb16">
-        <div class="flex justify-between items-center mb8">
-          <span style="font-size:12px;font-weight:600;color:var(--text2)">PIPE DETAILS</span>
-          <span id="eng-pipe-badge" class="badge b-indigo"></span>
-        </div>
-        <div id="eng-avail-bar" style="margin-bottom:8px"></div>
-        <div id="eng-avail-text" class="avail-info"></div>
-      </div>
-
-      <div class="fg-row c4">
-        <div class="fg"><label>Pipes Used <span style="color:var(--rose);font-size:9px">*</span></label>
-          <input type="number" id="df-used" min="1" placeholder="0" oninput="onEngUsedInput()"/>
-        </div>
-        <div class="fg"><label>Pipes Left <span style="font-size:9px;color:var(--text3)">(auto)</span></label>
-          <input type="number" id="df-left" min="0" placeholder="0" readonly style="opacity:.7;cursor:default"/>
-        </div>
-        <div class="fg"><label>Meter Laid <span style="color:var(--rose);font-size:9px">*</span></label>
-          <input type="number" id="df-meters" min="0" step="0.1" placeholder="0.0"/>
-        </div>
-        <div class="fg"><label>Total Joints</label>
-          <input type="number" id="df-joints" min="0" placeholder="0"/>
-        </div>
-      </div>
-
-      <div style="background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r10);padding:16px;margin-bottom:16px">
-        <div style="font-family:var(--font-h);font-size:13px;font-weight:700;margin-bottom:10px;color:var(--text1)">📍 Pipe Laid Route <span style="color:var(--rose);font-size:11px">*required</span></div>
-        <div class="fg-row c2">
-          <div class="fg"><label>Start Junction</label><input id="df-sj" placeholder="e.g. A1 or MH-01"/></div>
-          <div class="fg"><label>End Junction</label><input id="df-ej" placeholder="e.g. A2 or MH-02"/></div>
-        </div>
-      </div>
-
-      <hr class="section-divider"/>
-      <div style="font-family:var(--font-h);font-size:13px;font-weight:700;margin-bottom:10px">🔧 Fittings Used</div>
-      ${buildFittingsSection([])}
-
-      <hr class="section-divider"/>
-      <div style="font-family:var(--font-h);font-size:13px;font-weight:700;margin-bottom:10px">🏷️ Custom Fields</div>
-      ${buildCustomFieldsSection([])}
-
-      <div class="fg mt16"><label>Notes</label><textarea id="df-notes" placeholder="Any remarks or observations…"></textarea></div>
-      <div class="form-actions">
-        <button class="btn btn-ghost" onclick="navigate('dash-eng')">Cancel</button>
-        <button class="btn btn-pri" onclick="submitEngDpr()">📤 Submit DPR</button>
-      </div>
-    </div>
-  </div>`}
-  </div>`;
-}
-
-function onEngDprAsnChange(asnId){
-  const infoBox=document.getElementById('eng-pipe-info');
-  const availText=document.getElementById('eng-avail-text');
-  const availBar=document.getElementById('eng-avail-bar');
-  const badge=document.getElementById('eng-pipe-badge');
-  const leftEl=document.getElementById('df-left');
-  const usedEl=document.getElementById('df-used');
-  if(!asnId){
-    if(infoBox) infoBox.style.display='none';
-    return;
-  }
-  const me=getMyEngineer();
-  const a=me?D.engActiveAssignments(me.id).find(x=>x.id===asnId):null;
-  if(!a||!a.pipe){if(infoBox)infoBox.style.display='none';return}
-  if(infoBox) infoBox.style.display='block';
-  if(badge) badge.textContent=`${a.pipe.pipeType} ${a.pipe.diameter} · ${a.pipe.material}`;
-  const pct=a.quantity>0?Math.round(a.remaining/a.quantity*100):0;
-  const st=stockStatus(a.remaining,a.quantity);
-  if(availBar) availBar.innerHTML=`<div class="prog-wrap"><div class="prog-bar ${st.prog}" style="width:${pct}%"></div></div>`;
-  if(availText){
-    const cls=a.remaining<20?'danger':a.remaining<50?'warn':'';
-    availText.className=`avail-info${cls?' '+cls:''}`;
-    availText.innerHTML=`📦 <b>Assigned:</b> ${a.quantity} &nbsp;|&nbsp; <b>Used (DPR):</b> ${a.used} &nbsp;|&nbsp; <b>Available:</b> ${a.remaining} pipes`;
-  }
-  if(usedEl) usedEl.value='';
-  if(leftEl) leftEl.value=a.remaining;
-}
-
-function onEngUsedInput(){
-  const asnId=document.getElementById('df-asn')?.value;
-  const usedEl=document.getElementById('df-used');
-  const leftEl=document.getElementById('df-left');
-  if(!asnId||!usedEl||!leftEl) return;
-  const me=getMyEngineer();
-  const a=me?D.engActiveAssignments(me.id).find(x=>x.id===asnId):null;
-  if(!a) return;
-  const used=parseInt(usedEl.value)||0;
-  leftEl.value=Math.max(0,a.remaining-used);
-  // Warn if exceeding
-  if(used>a.remaining){
-    usedEl.style.borderColor='var(--rose)';
-    usedEl.style.boxShadow='0 0 0 2px rgba(255,79,123,.3)';
-  } else {
-    usedEl.style.borderColor='';usedEl.style.boxShadow='';
-  }
-}
-
-function submitEngDpr(){
-  const me=getMyEngineer();
-  const assignmentId=document.getElementById('df-asn')?.value;
-  const date=document.getElementById('df-date')?.value||'';
-  const pipesUsed=parseInt(document.getElementById('df-used')?.value)||0;
-  const pipesLeft=parseInt(document.getElementById('df-left')?.value)||0;
-  const meterLaid=parseFloat(document.getElementById('df-meters')?.value)||0;
-  const totalJoints=parseInt(document.getElementById('df-joints')?.value)||0;
-  const startJunction=document.getElementById('df-sj')?.value.trim()||'';
-  const endJunction=document.getElementById('df-ej')?.value.trim()||'';
-  const notes=document.getElementById('df-notes')?.value.trim()||'';
-  const fittings=collectFittings();
-  const customFields=collectCustomFields();
-
-  if(!assignmentId) return toast('Select an assigned pipe','err');
-  if(!startJunction) return toast('Enter Start Junction','err');
-  if(!endJunction) return toast('Enter End Junction','err');
-  if(pipesUsed<=0) return toast('Pipes used must be > 0','err');
-  if(meterLaid<=0) return toast('Meter laid must be > 0','err');
-
-  const a=D.assignment(assignmentId);
-  if(!a){toast('Assignment not found','err');return}
-  const p=D.pipe(a.pipeId);
-  if(!p){toast('Pipe not found','err');return}
-
-  // Validate
-  const currentUsed=D.assignmentUsed(assignmentId);
-  const available=a.quantity-currentUsed;
-  if(pipesUsed>available){
-    toast(`Only ${available} pipes remaining in this assignment`,'err');
-    return;
-  }
-
-  const data={
-    engineerId:me.id,assignmentId,date,
-    pipeType:p.pipeType,diameter:p.diameter,
-    pipesUsed,pipesLeft,meterLaid,totalJoints,
-    startJunction,endJunction,fittings,customFields,notes
-  };
-  saveDprCore(data);
-}
-
-function renderEngTargets(ca){
-  const me=getMyEngineer();
-  const targets=D.targets().filter(t=>t.engineerId===me?.id);
-  const dprs=D.engDprs(me?.id||'');
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head"><h2>🎯 My Targets</h2></div>
-  <div class="g-auto">
-    ${targets.length?targets.map(tgt=>{
-      const mthDprs=dprs.filter(d=>d.date.startsWith(tgt.month));
-      const achMeters=mthDprs.reduce((s,d)=>s+d.meterLaid,0);
-      const achPipes=mthDprs.reduce((s,d)=>s+d.pipesUsed,0);
-      const mPct=tgt.targetMeters?Math.min(100,Math.round(achMeters/tgt.targetMeters*100)):0;
-      const pPct=tgt.targetPipes?Math.min(100,Math.round(achPipes/tgt.targetPipes*100)):0;
-      return`<div class="card">
-        <div class="card-h"><h3>${tgt.month}</h3><span class="badge ${mPct>=80?'b-teal':'b-amber'}">${mPct}% met</span></div>
-        <div class="card-b">
-          <div class="mb16">
-            <div class="flex justify-between mb8"><span style="font-size:12px;color:var(--text2)">Meters Laid</span><span class="mono">${achMeters}m / ${tgt.targetMeters}m</span></div>
-            <div class="prog-wrap"><div class="prog-bar ${mPct>=80?'prog-teal':mPct>=50?'prog-indigo':'prog-amber'}" style="width:${mPct}%"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between mb8"><span style="font-size:12px;color:var(--text2)">Pipes Used</span><span class="mono">${achPipes} / ${tgt.targetPipes}</span></div>
-            <div class="prog-wrap"><div class="prog-bar ${pPct>=80?'prog-teal':pPct>=50?'prog-indigo':'prog-rose'}" style="width:${pPct}%"></div></div>
-          </div>
-        </div>
-      </div>`;
-    }).join(''):'<div class="empty" style="grid-column:1/-1"><div class="ei">🎯</div><h3>No targets set</h3><p>Ask your admin to set monthly targets</p></div>'}
-  </div>
-  </div>`;
-}
-
-function renderEngReportsPage(ca){
-  const me=getMyEngineer();
-  const dprs=D.engDprs(me?.id||'');
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head-row pg-head">
-    <div><h2>📊 My Reports</h2></div>
-    <button class="btn btn-pri" onclick="exportEngCsv('${me?.id||''}')">⬇️ Export CSV</button>
-  </div>
-  <div class="card mb22">
-    <div class="card-h"><h3>My DPR History</h3></div>
-    <div class="card-b">
-      <div class="filter-bar">
-        <input type="month" id="er-month" onchange="filterEngReport()" value="${thisMonth()}" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r10);padding:8px 13px;color:var(--text0)"/>
-      </div>
-      <div class="t-wrap"><table>
-        <thead><tr><th>Date</th><th>Type</th><th>Diameter</th><th>Used</th><th>Left</th><th>Meters</th><th>Joints</th><th>Route</th><th>Action</th></tr></thead>
-        <tbody id="er-tbody"></tbody>
-      </table></div>
-    </div>
-  </div>
-  </div>`;
-  filterEngReport();
-}
-function filterEngReport(){
-  const me=getMyEngineer();
-  const dprs=D.engDprs(me?.id||'');
-  const fm=document.getElementById('er-month')?.value||'';
-  const filtered=dprs.filter(d=>!fm||d.date.startsWith(fm)).sort((a,b)=>b.date.localeCompare(a.date));
-  const tbody=document.getElementById('er-tbody');if(!tbody)return;
-  tbody.innerHTML=filtered.map(d=>`<tr>
-    <td class="mono">${fmtDate(d.date)}</td>
-    <td><span class="badge ${d.pipeType==='SAI'?'b-indigo':'b-amber'}">${d.pipeType}</span></td>
-    <td><b>${d.diameter}</b></td>
-    <td class="mono" style="color:var(--rose)">${d.pipesUsed}</td>
-    <td class="mono" style="color:var(--teal)">${d.pipesLeft}</td>
-    <td class="mono" style="color:var(--sky)">${d.meterLaid}m</td>
-    <td class="mono">${d.totalJoints}</td>
-    <td style="font-size:11px;color:var(--text2)">${d.startJunction||''}→${d.endJunction||''}</td>
-    <td><button class="btn btn-ghost btn-sm btn-icon" onclick="viewDprDetail('${d.id}')">👁️</button></td>
-  </tr>`).join('')||'<tr><td colspan="9" style="text-align:center;color:var(--text3)">No records</td></tr>';
-}
-
-// ══════════════════════════════════════════════
-//  VIEWER PORTAL
-// ══════════════════════════════════════════════
-function renderViewerDash(ca){
-  const engs=D.engineers();const dprs=D.dprs();const inv=D.inventory();
-  const mth=thisMonth();
-  const mthDprs=dprs.filter(d=>d.date.startsWith(mth));
-  const totalStock=inv.reduce((s,p)=>s+p.quantity,0);
-  const totalAvail=inv.reduce((s,p)=>s+D.availQty(p.id),0);
-  const totalMeters=dprs.reduce((s,d)=>s+d.meterLaid,0);
-  const totalUsed=dprs.reduce((s,d)=>s+d.pipesUsed,0);
-
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head-row pg-head">
-    <div><h2>👁️ Analytics Overview</h2><p>Hello Viewer 👁️ — Read-only access</p></div>
-  </div>
-  <div class="stat-grid">
-    ${scNav('c-indigo','📦',totalStock,'Total Stock','All pipe inventory','view-stock')}
-    ${scNav('c-teal','🔩',totalAvail,'Available Stock','Unassigned','view-stock')}
-    ${scNav('c-amber','📋',mthDprs.length,'DPRs This Month',mth,'view-dprs')}
-    ${scNav('c-sky','📏',totalMeters.toFixed(0)+'m','Total Meters Laid','All time','view-charts')}
-    ${scNav('c-green','👷',engs.filter(e=>e.status==='active').length,'Active Engineers','','view-engineers')}
-    ${scNav('c-rose','🔩',totalUsed,'Total Pipes Used','All time','view-dprs')}
-  </div>
-  <div class="g2 mb22">
-    <div class="chart-card"><h3>📈 Monthly Pipes Used</h3><div class="chart-box"><canvas id="vch1" height="200"></canvas></div></div>
-    <div class="chart-card"><h3>👷 Engineer Performance</h3><div class="chart-box"><canvas id="vch2" height="200"></canvas></div></div>
-  </div>
-  <div class="chart-card mb22"><h3>📏 Meters Laid Over Time</h3><div class="chart-box"><canvas id="vch3" height="160"></canvas></div></div>
-  <div class="card">
-    <div class="card-h"><h3>📋 This Month's DPR Summary</h3><span class="badge b-indigo">${mth}</span></div>
-    <div class="card-b"><div class="t-wrap">
-      <table><thead><tr><th>Date</th><th>Engineer</th><th>Type</th><th>Diameter</th><th>Used</th><th>Meters</th><th>Joints</th><th>Route</th></tr></thead>
-      <tbody>${mthDprs.sort((a,b)=>b.date.localeCompare(a.date)).map(d=>{const e=D.engineer(d.engineerId);return`<tr>
-        <td class="mono">${fmtDate(d.date)}</td>
-        <td><div class="flex items-center gap8"><div style="width:22px;height:22px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:9px;color:#fff">${e?e.name[0]:'?'}</div>${e?e.name:'–'}</div></td>
-        <td><span class="badge ${d.pipeType==='SAI'?'b-indigo':'b-amber'}">${d.pipeType}</span></td>
-        <td>${d.diameter}</td>
-        <td class="mono" style="color:var(--rose)">${d.pipesUsed}</td>
-        <td class="mono" style="color:var(--sky)">${d.meterLaid}m</td>
-        <td class="mono">${d.totalJoints}</td>
-        <td style="font-size:11px;color:var(--text2)">${d.startJunction||''}→${d.endJunction||''}</td>
-      </tr>`}).join('')||'<tr><td colspan="8" style="text-align:center;color:var(--text3)">No DPRs this month</td></tr>'}
-      </tbody></table>
-    </div></div>
-  </div>
-  </div>`;
-
-  setTimeout(()=>{
-    const months=[];const mUsed=[];const mMeters=[];
-    for(let i=5;i>=0;i--){
-      const d=new Date();d.setMonth(d.getMonth()-i);
-      const ms=d.toISOString().slice(0,7);
-      months.push(d.toLocaleString('en-IN',{month:'short',year:'2-digit'}));
-      const mD=dprs.filter(x=>x.date.startsWith(ms));
-      mUsed.push(mD.reduce((s,d)=>s+d.pipesUsed,0));
-      mMeters.push(mD.reduce((s,d)=>s+d.meterLaid,0));
-    }
-    mkChart('vch1','line',{labels:months,datasets:[{label:'Pipes Used',data:mUsed,borderColor:'#6c7ef8',backgroundColor:'rgba(108,126,248,.12)',fill:true,tension:.4,pointBackgroundColor:'#6c7ef8'}]});
-    mkChart('vch2','bar',{labels:engs.map(e=>e.name.split(' ')[0]),datasets:[
-      {label:'Pipes Used',data:engs.map(e=>D.engUsed(e.id)),backgroundColor:'rgba(108,126,248,.7)',borderRadius:6},
-      {label:'Meters',data:engs.map(e=>D.engMeters(e.id)),backgroundColor:'rgba(29,233,182,.6)',borderRadius:6}
-    ]});
-    mkChart('vch3','line',{labels:months,datasets:[{label:'Meters Laid',data:mMeters,borderColor:'#1de9b6',backgroundColor:'rgba(29,233,182,.1)',fill:true,tension:.4,pointBackgroundColor:'#1de9b6'}]});
-  },60);
-}
-
-function renderViewerEngineers(ca){
-  const engs=D.engineers();
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head"><h2>👷 Engineer Analytics</h2></div>
-  <div class="g-auto">
-    ${engs.map(e=>{
-      const used=D.engUsed(e.id);const meters=D.engMeters(e.id);const dprs=D.engDprs(e.id).length;
-      return`<div class="eng-card ${e.status==='active'?'ac':'in'}" onclick="openEngDetailModal('${e.id}')">
-        <div class="flex items-center gap12 mb14">
-          <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--indigo),var(--teal));border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff">${e.name[0]}</div>
-          <div style="flex:1"><div style="font-family:var(--font-h);font-size:15px;font-weight:700">${e.name}</div>
-          <div style="font-size:11px;color:var(--text3)">${e.empId} · ${e.location}</div></div>
-          <span class="badge ${e.status==='active'?'b-teal':'b-rose'}">${e.status}</span>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
-          ${emini('Pipes',used,'var(--indigo2)')}${emini('Meters',meters.toFixed(0)+'m','var(--teal)')}${emini('DPRs',dprs,'var(--amber2)')}
-        </div>
-      </div>`;
-    }).join('')||`<div class="empty" style="grid-column:1/-1"><div class="ei">👷</div><h3>No engineers</h3></div>`}
-  </div>
-  </div>`;
-}
-
-function renderViewerDprs(ca){
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head"><h2>📋 DPR Records</h2></div>
-  <div class="filter-bar">
-    <input type="text" placeholder="🔍 Search…" id="vdpr-search" oninput="filterVDprTable()"/>
-    <select id="vdpr-f-eng" onchange="filterVDprTable()">
-      <option value="">All Engineers</option>
-      ${D.engineers().map(e=>`<option value="${e.id}">${e.name}</option>`).join('')}
-    </select>
-    <input type="month" id="vdpr-f-month" onchange="filterVDprTable()" value="${thisMonth()}" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r10);padding:8px 13px;color:var(--text0)"/>
-  </div>
-  <div class="card">
-    <div class="card-h"><h3>DPR Records</h3><span class="badge b-indigo" id="vdpr-count"></span>
-      <button class="btn btn-ghost btn-sm" onclick="exportDprsCsv()">⬇️ Export CSV</button>
-    </div>
-    <div class="card-b"><div class="t-wrap">
-      <table><thead><tr><th>Date</th><th>Engineer</th><th>Type</th><th>Diameter</th><th>Used</th><th>Meters</th><th>Joints</th><th>Route</th><th>Detail</th></tr></thead>
-      <tbody id="vdpr-tbody"></tbody></table>
-    </div></div>
-  </div>
-  </div>`;
-  filterVDprTable();
-}
-function filterVDprTable(){
-  const dprs=D.dprs();
-  const q=(document.getElementById('vdpr-search')?.value||'').toLowerCase();
-  const fe=document.getElementById('vdpr-f-eng')?.value||'';
-  const fm=document.getElementById('vdpr-f-month')?.value||'';
-  const filtered=dprs.filter(d=>{
-    const e=D.engineer(d.engineerId);
-    const m=`${e?.name||''} ${d.pipeType} ${d.diameter}`.toLowerCase();
-    return(!q||m.includes(q))&&(!fe||d.engineerId===fe)&&(!fm||d.date.startsWith(fm));
-  }).sort((a,b)=>b.date.localeCompare(a.date));
-  const el=document.getElementById('vdpr-count');if(el)el.textContent=`${filtered.length}`;
-  const tbody=document.getElementById('vdpr-tbody');if(!tbody)return;
-  tbody.innerHTML=filtered.map(d=>{
-    const e=D.engineer(d.engineerId);
-    return`<tr>
-      <td class="mono">${fmtDate(d.date)}</td>
-      <td>${e?.name||'–'}</td>
-      <td><span class="badge ${d.pipeType==='SAI'?'b-indigo':'b-amber'}">${d.pipeType}</span></td>
-      <td><b>${d.diameter}</b></td>
-      <td class="mono" style="color:var(--rose)">${d.pipesUsed}</td>
-      <td class="mono" style="color:var(--sky)">${d.meterLaid}m</td>
-      <td class="mono">${d.totalJoints}</td>
-      <td style="font-size:11px;color:var(--text2)">${d.startJunction||''}→${d.endJunction||''}</td>
-      <td><button class="btn btn-ghost btn-sm btn-icon" onclick="viewDprDetail('${d.id}')">👁️</button></td>
-    </tr>`;
-  }).join('')||'<tr><td colspan="9" style="text-align:center;color:var(--text3)">No records</td></tr>';
-}
-
-function renderViewerStock(ca){
-  const inv=D.inventory();
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head-row pg-head">
-    <div><h2>📦 Stock Levels</h2></div>
-    <button class="btn btn-ghost" onclick="exportInventoryCsv()">⬇️ Export CSV</button>
-  </div>
-  <div class="stat-grid mb22">
-    ${scNav('c-indigo','📦',inv.reduce((s,p)=>s+p.quantity,0),'Total Stock','','view-stock')}
-    ${scNav('c-amber','🔗',inv.reduce((s,p)=>s+D.assignedQty(p.id),0),'Assigned','','view-stock')}
-    ${scNav('c-teal','✅',inv.reduce((s,p)=>s+D.availQty(p.id),0),'Available','','view-stock')}
-    ${scNav('c-rose','⚠️',inv.filter(p=>D.availQty(p.id)<50).length,'Low Stock','Below 50 units','view-stock')}
-  </div>
-  <div class="g-auto">
-    ${inv.map(p=>{
-      const av=D.availQty(p.id);const st=stockStatus(av,p.quantity);
-      return`<div class="card">
-        <div class="card-h"><h3>${p.pipeType} ${p.diameter}</h3><span class="badge ${st.cls==='si-high'?'b-teal':st.cls==='si-med'?'b-amber':'b-rose'}">${st.label}</span></div>
-        <div class="card-b">
-          <div style="font-size:12px;color:var(--text2);margin-bottom:12px">${p.material}</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
-            ${emini('Total',p.quantity,'var(--indigo2)')}${emini('Assigned',D.assignedQty(p.id),'var(--amber2)')}${emini('Available',av,st.cls==='si-high'?'var(--teal)':st.cls==='si-med'?'var(--amber)':'var(--rose)')}
-          </div>
-          <div class="prog-wrap"><div class="prog-bar ${st.prog}" style="width:${st.pct}%"></div></div>
-          <div style="font-size:10px;color:var(--text3);margin-top:6px;text-align:right">${st.pct}% remaining</div>
-        </div>
-      </div>`;
-    }).join('')||'<div class="empty" style="grid-column:1/-1"><div class="ei">📦</div><h3>No inventory</h3></div>'}
-  </div>
-  </div>`;
-}
-
-function renderViewerCharts(ca){
-  const engs=D.engineers();const dprs=D.dprs();const inv=D.inventory();
-  ca.innerHTML=`<div class="pg on">
-  <div class="pg-head"><h2>📈 Performance Charts</h2></div>
-  <div class="g2 mb22">
-    <div class="chart-card"><h3>📊 Pipe Usage by Engineer</h3><div class="chart-box"><canvas id="vc-pie" height="240"></canvas></div></div>
-    <div class="chart-card"><h3>📏 Monthly Meters Trend</h3><div class="chart-box"><canvas id="vc-line" height="240"></canvas></div></div>
-  </div>
-  <div class="g2">
-    <div class="chart-card"><h3>📦 Stock Distribution by Type</h3><div class="chart-box"><canvas id="vc-stock" height="220"></canvas></div></div>
-    <div class="chart-card"><h3>📋 DPRs per Engineer</h3><div class="chart-box"><canvas id="vc-dpr" height="220"></canvas></div></div>
-  </div>
-  </div>`;
-  setTimeout(()=>{
-    mkChart('vc-pie','doughnut',{
-      labels:engs.map(e=>e.name),
-      datasets:[{data:engs.map(e=>D.engUsed(e.id)),backgroundColor:['rgba(108,126,248,.8)','rgba(29,233,182,.7)','rgba(245,166,35,.8)','rgba(255,79,123,.7)'],borderWidth:2,borderColor:'var(--bg2)'}]
-    },{cutout:'55%'});
-    const months=[];const mData=[];
-    for(let i=5;i>=0;i--){const d=new Date();d.setMonth(d.getMonth()-i);const ms=d.toISOString().slice(0,7);months.push(d.toLocaleString('en-IN',{month:'short',year:'2-digit'}));mData.push(dprs.filter(x=>x.date.startsWith(ms)).reduce((s,d)=>s+d.meterLaid,0))}
-    mkChart('vc-line','line',{labels:months,datasets:[{label:'Meters Laid',data:mData,borderColor:'#f5a623',backgroundColor:'rgba(245,166,35,.1)',fill:true,tension:.4,pointBackgroundColor:'#f5a623'}]});
-    const types={};inv.forEach(p=>{types[p.pipeType]=(types[p.pipeType]||0)+D.availQty(p.id)});
-    mkChart('vc-stock','bar',{labels:Object.keys(types),datasets:[{label:'Available',data:Object.values(types),backgroundColor:['rgba(108,126,248,.7)','rgba(245,166,35,.7)'],borderRadius:6}]});
-    mkChart('vc-dpr','bar',{labels:engs.map(e=>e.name.split(' ')[0]),datasets:[{label:'DPRs',data:engs.map(e=>D.engDprs(e.id).length),backgroundColor:'rgba(29,233,182,.65)',borderRadius:6}]});
-  },60);
-}
-
-// ══════════════════════════════════════════════
-//  CSV EXPORT
-// ══════════════════════════════════════════════
-function downloadCsv(rows,filename){
-  const csv=rows.map(r=>r.map(cell=>`"${String(cell||'').replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download=filename;a.click();
-  URL.revokeObjectURL(url);
-  toast(`Downloaded: ${filename}`,'ok');
-}
-
-// ── KEYBOARD SHORTCUTS ──────────────────────
-document.getElementById('li-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
-document.getElementById('li-id').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('li-pass').focus()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-
-// ── INIT ────────────────────────────────────
-checkSession();
-</script>
-</body>
-</html>
-
+      <td><span class="badge ${p.pipeType==='SAI'?'b-indigo':'b-amber'}">${p
